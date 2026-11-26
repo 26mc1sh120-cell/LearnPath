@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<title>LearnPath: Student Dashboard, Mock Tests and AI Recommendations</title>
+<style>
+:root{--bg:#f2f6fc;--card:#fff;--ink:#0f1b33;--mute:#56637d;--line:#dbe3f0;--pri:#1d4ed8;--pri2:#3b82f6;--teal:#0891b2;--sun:#f59e0b;--chip:#e8f0fe;--weak:#e5484d;--avg:#e08a00;--strong:#12a06b;--side:#0b1a3a;--shadow:0 4px 18px rgba(20,50,120,.08);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#07101f;--card:#0e1b36;--ink:#eaf1ff;--mute:#9db0d3;--line:#1e3157;--chip:#14264a;--pri:#5b92ff;--side:#050d1c;--shadow:0 4px 18px rgba(0,0,0,.4);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#07101f;--card:#0e1b36;--ink:#eaf1ff;--mute:#9db0d3;--line:#1e3157;--chip:#14264a;--pri:#5b92ff;--side:#050d1c;--shadow:0 4px 18px rgba(0,0,0,.4);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3,p{margin:0}
+button,input,select{font-family:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+[hidden]{display:none!important}
+.btn{border:0;border-radius:10px;padding:10px 18px;font-weight:700;background:linear-gradient(135deg,var(--b1,var(--pri)),var(--b2,var(--pri2)));color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.sm{padding:6px 12px;font-size:13px;border-radius:8px}
+.btn:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+input,select{width:100%;height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
+input:focus,select:focus{border-color:var(--pri);outline:none;box-shadow:0 0 0 3px rgba(29,78,216,.2)}
+label.f{display:block;font-size:13.5px;font-weight:600;margin:14px 0 6px}
+.meta{color:var(--mute);font-size:13.5px}
+/* login */
+#login{position:relative;overflow:hidden;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:28px 16px;background:linear-gradient(155deg,#0b1a3a 0%,#1d4ed8 55%,#0891b2 130%)}
+#login::before,#login::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+#login::before{width:460px;height:460px;right:-150px;top:-140px;background:radial-gradient(circle,rgba(255,255,255,.22),transparent 68%)}
+#login::after{width:560px;height:560px;left:-220px;bottom:-260px;background:radial-gradient(circle,rgba(245,158,11,.35),transparent 68%)}
+#login .grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(circle at 50% 50%,#000,transparent 75%);mask-image:radial-gradient(circle at 50% 50%,#000,transparent 75%)}
+#login>*{position:relative;z-index:1}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px}
+.logo b{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--sun);color:#0b1a3a;font-size:19px}
+#login .logo{position:absolute;top:calc(22px + env(safe-area-inset-top,0px));left:clamp(18px,4vw,44px);color:#fff;font-size:26px}#login .logo b{width:46px;height:46px;font-size:24px;border-radius:13px}
+.form{width:100%;max-width:420px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px;box-shadow:0 24px 60px rgba(4,12,40,.4)}
+.form h2{font-size:26px;font-weight:800;letter-spacing:-.01em}
+.sub{color:var(--mute);margin:4px 0}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--chip);border-radius:12px;padding:4px;margin:18px 0 2px}
+.seg button{border:0;background:none;padding:10px;border-radius:9px;font-weight:700;color:var(--mute)}
+.seg button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.14)}
+.ph{display:grid;grid-template-columns:64px 1fr;gap:8px}
+.ph div{height:46px;border:1.5px solid var(--line);border-radius:12px;display:grid;place-items:center;background:var(--chip);font-weight:700}
+.form input{height:46px;border-radius:12px}
+.pwrap{position:relative}.pwrap input{padding-right:64px}
+.pwrap button{position:absolute;right:6px;top:6px;height:34px;border:0;background:none;color:var(--pri);font-weight:700;font-size:13px;padding:0 10px;border-radius:8px}
+.err{min-height:22px;color:var(--weak);font-size:14px;margin-top:10px}
+.form .btn{width:100%;height:48px;margin-top:4px;font-size:16px;box-shadow:0 8px 20px rgba(29,78,216,.35)}
+.form .btn.ghost{box-shadow:none}
+.otpbox{background:var(--chip);border:1.5px dashed var(--pri);border-radius:12px;padding:12px 14px;margin:12px 0;font-size:14px}
+.otpbox b{font-size:24px;letter-spacing:5px;color:var(--pri)}
+.note{font-size:12.5px;color:var(--mute);margin-top:14px;text-align:center}
+/* shell */
+.shell{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}
+.side{background:var(--side);color:#d6e1f7;padding:20px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:6px}
+.side .logo{color:#fff;padding:0 8px 16px}
+.nav{display:flex;flex-direction:column;gap:4px}
+.nav button{display:flex;align-items:center;gap:11px;text-align:left;border:0;background:none;color:#c3d2f2;padding:11px 12px;border-radius:10px;font-weight:600}
+.nav button::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.45}
+.nav button:hover{background:rgba(255,255,255,.08)}
+.nav button[aria-current=page]{background:linear-gradient(135deg,var(--b1,var(--pri)),var(--b2,var(--pri2)));color:#fff}
+.nav button[aria-current=page]::before{background:var(--sun);opacity:1}
+.sidefoot{margin-top:auto;font-size:12.5px;color:#94a6cf;padding:8px}
+.content{min-width:0}
+.top{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.top .in{padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top h1{font-size:20px;font-weight:800}
+.user{display:flex;align-items:center;gap:10px}
+.av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--pri),var(--teal));color:#fff;display:grid;place-items:center;font-weight:800;flex:0 0 38px}
+.av.lg{width:64px;height:64px;font-size:26px;flex-basis:64px}
+.page{padding:22px 24px 56px;max-width:1160px}
+@media(max-width:860px){
+ .shell{grid-template-columns:1fr}
+ .side{position:static;height:auto;flex-direction:row;align-items:center;padding:10px;overflow-x:auto}
+ .side .logo{padding:0 8px;white-space:nowrap}.sidefoot{display:none}
+ .nav{flex-direction:row}.nav button{white-space:nowrap;padding:9px 12px}
+ .top{position:static}.top .in,.page{padding-left:16px;padding-right:16px}.user .n{display:none}
+}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+.card h2{font-size:17px;font-weight:800;margin-bottom:12px}
+.card h2 small{font-weight:500;color:var(--mute);font-size:13px;margin-left:6px}
+.grid{display:grid;gap:16px;margin-bottom:16px}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+.g2e{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:980px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g2,.g2e{grid-template-columns:1fr}}
+.kpi{border-top:4px solid var(--c)}
+.kpi b{display:block;font-size:30px;line-height:1.15;font-weight:800;color:var(--c)}
+.kpi small{color:var(--mute);font-weight:600}
+.prof{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.prof .info{flex:1;min-width:200px}
+.prof h2{font-size:21px;margin:0}
+.facts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.bd{font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--chip);color:var(--ink)}
+.bd.t{background:var(--c);color:#fff}
+.meter{min-width:170px}
+.track{height:10px;background:var(--chip);border-radius:99px;overflow:hidden}
+.track i{display:block;height:100%;border-radius:99px;background:var(--c,var(--pri))}
+.bar{display:grid;grid-template-columns:minmax(100px,150px) 1fr 44px;gap:12px;align-items:center;margin:11px 0;font-size:14px;font-weight:600}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums}
+.ins{display:flex;gap:10px;padding:10px 12px;border-radius:12px;background:var(--chip);margin-bottom:9px;font-size:14px}
+.ins::before{content:"";flex:0 0 6px;border-radius:4px;background:var(--c,var(--pri))}
+.item{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:start;border:1px solid var(--line);border-left:5px solid var(--c);border-radius:14px;padding:13px 15px;margin-bottom:11px;background:var(--card)}
+.item h3{font-size:16px;font-weight:800}
+.score{background:var(--sun);color:#0b1a3a;font-weight:800;padding:2px 10px;border-radius:99px;font-size:13.5px}
+.badges{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.why{grid-column:1/-1;font-size:13.5px;color:var(--mute)}
+.item .btn{grid-column:1/-1;justify-self:start}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--mute);font-size:13px;font-weight:700}
+th,td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+.empty{color:var(--mute);padding:28px 18px;border:2px dashed var(--line);border-radius:14px;text-align:center}
+.banner{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:linear-gradient(135deg,var(--b1,var(--pri)),var(--b2,var(--pri2)));color:#fff;border-radius:16px;padding:18px 20px;margin-bottom:16px}
+.banner h2{font-size:19px}.banner p{opacity:.92;font-size:14px;margin-top:2px}
+.banner .btn{background:#fff;color:#0b1a3a}.banner .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+/* test */
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.timer{font:800 20px ui-monospace,Menlo,Consolas,monospace;background:var(--chip);padding:4px 14px;border-radius:10px}
+.timer.low{color:var(--weak)}
+.q{font-size:19px;font-weight:700;margin:6px 0 16px;line-height:1.4}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:12px 14px;margin-bottom:10px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+.opt i{flex:0 0 28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-style:normal;font-weight:700;font-size:13px}
+.opt:hover{border-color:var(--pri)}
+.opt[aria-pressed=true]{border-color:var(--pri);background:var(--chip)}
+.opt[aria-pressed=true] i{background:var(--pri);border-color:var(--pri);color:#fff}
+.opt.ok{border-color:var(--strong);background:rgba(18,160,107,.1)}.opt.bad{border-color:var(--weak);background:rgba(229,72,77,.1)}
+.pal{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.pal button{width:34px;height:34px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:13px}
+.pal button.ans{background:var(--chip);border-color:var(--pri)}.pal button.cur{background:var(--pri);color:#fff;border-color:var(--pri)}
+.nbar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.big{font:800 54px/1 system-ui;color:var(--c)}
+.rev{padding:12px 0;border-bottom:1px solid var(--line)}.rev:last-child{border:0}
+.how ol{padding-left:20px;margin:8px 0}.how li{margin:8px 0}
+.how code{background:var(--chip);padding:2px 7px;border-radius:6px;font-size:13px}
+.dl{display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px;margin:0;font-size:14.5px}.dl dt{color:var(--mute)}.dl dd{margin:0;font-weight:600;word-break:break-word}
+.pov{text-align:center;padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid var(--line)}.pov .av{margin:0 auto 10px}.pov h2{margin:0;font-size:22px}
+
+/* profile theme */
+.pf-hero{position:relative;overflow:hidden;border-radius:22px;padding:28px;margin-bottom:16px;color:#fff;display:flex;align-items:center;gap:22px;flex-wrap:wrap;background:linear-gradient(120deg,var(--b3,#0e7490) 0%,var(--b1,#1d4ed8) 58%,var(--b2,#3b82f6) 100%);box-shadow:0 14px 34px rgba(29,78,216,.28)}
+.pf-hero::before,.pf-hero::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.pf-hero::before{width:300px;height:300px;right:-90px;top:-130px;background:radial-gradient(circle,rgba(255,255,255,.28),transparent 70%)}
+.pf-hero::after{width:240px;height:240px;left:30%;bottom:-150px;background:radial-gradient(circle,rgba(245,158,11,.4),transparent 70%)}
+.pf-hero>*{position:relative;z-index:1}
+.pf-av{width:92px;height:92px;flex:0 0 92px;border-radius:26px;display:grid;place-items:center;font-size:40px;font-weight:800;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.55);backdrop-filter:blur(4px)}
+.pf-hero h2{font-size:27px;font-weight:800;letter-spacing:-.01em;margin:0}
+.pf-hero .sub2{opacity:.88;font-size:14.5px;margin-top:2px;word-break:break-all}
+.pf-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.pf-chips span{font-size:12.5px;font-weight:700;padding:4px 12px;border-radius:99px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3)}
+.pf-stats{margin-left:auto;display:flex;gap:12px}
+.pf-stats div{min-width:92px;text-align:center;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25)}
+.pf-stats b{display:block;font-size:24px;line-height:1.1}.pf-stats small{font-size:12px;opacity:.85;font-weight:600}
+.pf-card{border-radius:20px;border:1px solid var(--line);border-top:4px solid var(--teal)}
+.pf-card.alt{border-top-color:var(--pri)}
+.pf-card h2{display:flex;align-items:center;gap:8px}
+.pf-card h2::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--sun);transform:rotate(45deg)}
+.pf-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pf-tile{background:var(--chip);border-radius:14px;padding:11px 14px;border-left:4px solid var(--teal);min-width:0}
+.pf-tile:nth-child(even){border-left-color:var(--pri2)}
+.pf-tile.w{grid-column:1/-1}
+.pf-tile small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+.pf-tile div{font-weight:700;font-size:14.5px;word-break:break-word;margin-top:2px}
+@media(max-width:560px){.pf-tiles{grid-template-columns:1fr}.pf-stats{margin-left:0;width:100%}.pf-stats div{flex:1}}
+
+/* dashboard */
+.dh{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.dh h2{font-size:27px;font-weight:800;letter-spacing:-.01em}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:980px){.g3{grid-template-columns:1fr}}
+.card.acc{border-top:4px solid var(--c,var(--pri))}
+.ring{width:150px;height:150px;display:block;margin:0 auto}
+.rtier{text-align:center;font-weight:800;font-size:17px;margin:6px 0 12px}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.mini div{background:var(--chip);border-radius:12px;padding:10px 12px;text-align:center}
+.mini b{display:block;font-size:20px}.mini small{color:var(--mute);font-weight:600;font-size:12px}
+.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,15px);grid-auto-columns:15px;gap:4px;overflow-x:auto;padding-bottom:4px}
+.hc{display:inline-block;width:15px;height:15px;border-radius:4px;background:var(--chip)}
+.hc.l1{background:var(--teal);opacity:.4}.hc.l2{background:var(--teal);opacity:.7}.hc.l3{background:var(--teal)}.hc.x{background:none}
+.hleg{display:flex;align-items:center;gap:4px;margin-top:8px;font-size:12.5px}
+.gap{font-weight:700;color:var(--avg)}
+
+/* polish */
+.nav button::before{display:none}
+.nav svg{width:18px;height:18px;flex:0 0 18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nav button[aria-current=page] svg{stroke:#fff}
+.pf-hero .btn{background:#fff;color:#2b1a9a;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.pf-hero .btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6);box-shadow:none}
+.dmsg{margin-top:10px;max-width:560px;font-size:15px;opacity:.95}
+.ksub{font-size:12.5px;color:var(--mute);margin-top:4px}
+.spk{width:100%;height:28px;margin-top:8px;display:block}
+.step{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.step:last-of-type{border:0}
+.sn{width:32px;height:32px;flex:0 0 32px;border-radius:10px;background:var(--chip);color:var(--pri);display:grid;place-items:center;font-weight:800}
+.sb{flex:1;min-width:0}.sb b{display:block;font-size:14.5px}
+.bgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:560px){.bgs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bdg{text-align:center;padding:12px 8px;border-radius:14px;background:var(--chip);opacity:.5;border:1.5px dashed var(--line)}
+.bdg span{display:grid;place-items:center;width:34px;height:34px;margin:0 auto 6px;border-radius:50%;background:var(--line);color:var(--mute);font-size:17px}
+.bdg b{display:block;font-size:13.5px}.bdg small{color:var(--mute);font-size:11.5px;line-height:1.3;display:block}
+.bdg.on{opacity:1;border:1.5px solid var(--sun)}.bdg.on span{background:linear-gradient(135deg,var(--sun),#ff8a00);color:#fff}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+ .page>*{animation:rise .45s both}.page>*:nth-child(2){animation-delay:.05s}.page>*:nth-child(3){animation-delay:.1s}.page>*:nth-child(4){animation-delay:.15s}.page>*:nth-child(5){animation-delay:.2s}.page>*:nth-child(n+6){animation-delay:.25s}
+ .card{transition:transform .2s,box-shadow .2s}.g3 .card:hover,.g4 .kpi:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(20,50,120,.16)}
+}
+
+/* score trend */
+.tr-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}.tr-head h2{margin:0}
+.tr-chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:6px}
+.tr-chips div{background:var(--chip);border-radius:12px;padding:9px 12px;border-left:4px solid var(--c,var(--pri))}
+.tr-chips small{display:block;color:var(--mute);font-size:12px;font-weight:600}.tr-chips b{font-size:19px}
+svg.chart{width:100%;height:auto;display:block}
+@media(prefers-reduced-motion:no-preference){.track i{transition:width .35s}}
+/* ---------- theme v2 + AI chat support ---------- */
+:root{--b1:#1d4ed8;--b2:#3b82f6;--b3:#0e7490}
+body{-webkit-font-smoothing:antialiased;background:radial-gradient(900px 420px at 90% -80px,color-mix(in srgb,var(--pri) 11%,transparent),transparent) fixed,var(--bg)}
+h1,h2,h3{letter-spacing:-.01em}
+.side{background:linear-gradient(185deg,var(--side) 0%,color-mix(in srgb,var(--side) 76%,var(--b1)) 100%)}
+.nav button{border-radius:12px}
+.nav button[aria-current=page]{box-shadow:0 8px 20px color-mix(in srgb,var(--b1) 45%,transparent)}
+.top{background:color-mix(in srgb,var(--card) 86%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.card{border-radius:18px;border-color:color-mix(in srgb,var(--line) 75%,transparent);box-shadow:0 1px 2px rgba(15,40,100,.05),0 10px 28px rgba(20,50,120,.07)}
+.btn{box-shadow:0 6px 16px color-mix(in srgb,var(--b1,var(--pri)) 30%,transparent)}
+.btn.ghost,.btn:disabled{box-shadow:none}
+.btn.ghost:hover{background:var(--chip);filter:none}
+input:focus,select:focus{border-color:var(--pri);box-shadow:0 0 0 3px color-mix(in srgb,var(--pri) 25%,transparent)}
+.track{height:9px}.track i{background:linear-gradient(90deg,var(--c,var(--pri)),color-mix(in srgb,var(--c,var(--pri)) 60%,#fff))}
+th{text-transform:uppercase;letter-spacing:.04em;font-size:11.5px}
+tbody tr:hover{background:var(--chip)}
+.bd{border:1px solid color-mix(in srgb,var(--line) 70%,transparent)}.bd.t{border-color:transparent}
+.opt,.item{border-radius:14px}
+.empty{background:color-mix(in srgb,var(--chip) 55%,transparent)}
+::selection{background:color-mix(in srgb,var(--pri) 30%,transparent)}
+*{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.page{padding-bottom:104px}
+@media(max-width:560px){}
+@media(prefers-reduced-motion:no-preference){
+ body,.top,.side{transition:background-color .25s,color .25s}
+ .nav button{transition:background .2s,transform .2s}.nav button:hover{transform:translateX(2px)}
+ .btn{transition:transform .15s,filter .15s,box-shadow .15s}.btn:hover{transform:translateY(-1px)}.btn:active{transform:scale(.98)}
+ .opt{transition:border-color .15s,background .15s,transform .15s}.opt:hover{transform:translateX(2px)}
+ .item{transition:box-shadow .2s,transform .2s}.item:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
+ .aipanel{animation:rise .25s both}
+}
+
+/* ---------- polish v3 (same theme, cleaner details) ---------- */
+html{scroll-behavior:smooth}
+body{font-feature-settings:"cv11","ss01";text-rendering:optimizeLegibility}
+h1,h2,h3{text-wrap:balance}
+.meta{line-height:1.5}
+.page{max-width:1200px}
+.card h2{display:flex;align-items:center;gap:8px;letter-spacing:-.005em}
+.card h2 small{margin-left:auto}
+.btn{min-height:40px;display:inline-flex;align-items:center;justify-content:center;gap:6px;letter-spacing:.005em}
+.btn.sm{min-height:32px}
+.btn.ghost{border-color:color-mix(in srgb,var(--line) 85%,var(--ink))}
+.chip,.bd{font-weight:600}
+.kpi{position:relative;overflow:hidden}
+.kpi::after{content:"";position:absolute;right:-26px;top:-26px;width:90px;height:90px;border-radius:50%;background:color-mix(in srgb,var(--c) 12%,transparent);pointer-events:none}
+.kpi b{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+table{border-collapse:separate;border-spacing:0}
+th{background:color-mix(in srgb,var(--chip) 60%,transparent)}
+th:first-child{border-top-left-radius:10px}th:last-child{border-top-right-radius:10px}
+td,th{border-bottom:1px solid color-mix(in srgb,var(--line) 80%,transparent)}
+input,select{transition:border-color .15s,box-shadow .15s}
+input::placeholder{color:color-mix(in srgb,var(--mute) 75%,transparent)}
+.top{box-shadow:0 1px 0 var(--line),0 6px 18px -12px rgba(15,40,100,.25)}
+.top h1{letter-spacing:-.015em}
+.nav button{font-size:14.5px}
+.nav button[aria-current=page]{font-weight:700}
+.side{box-shadow:inset -1px 0 0 rgba(255,255,255,.06)}
+.item{box-shadow:0 1px 2px rgba(15,40,100,.04)}
+.empty{border-radius:16px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid color-mix(in srgb,var(--pri) 55%,#fff);outline-offset:2px}
+
+/* ---------- AI assistant (floating panel + study tab) ---------- */
+.aifab{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;align-items:center;gap:9px;height:50px;padding:0 20px 0 16px;border:0;border-radius:99px;color:#fff;font-weight:700;letter-spacing:.01em;background:linear-gradient(135deg,var(--b1),var(--b2));box-shadow:0 12px 28px color-mix(in srgb,var(--b1) 45%,transparent),inset 0 1px 0 rgba(255,255,255,.25)}
+.aifab svg{width:20px;height:20px;fill:#fff}
+.fabdot{position:absolute;top:2px;right:4px;width:11px;height:11px;border-radius:50%;background:#22c55e;border:2px solid var(--bg)}
+@media(max-width:560px){.fablbl{display:none}.aifab{width:54px;height:54px;padding:0;justify-content:center}.aifab svg{width:24px;height:24px}}
+.aipanel{position:fixed;right:20px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:31;width:min(410px,calc(100vw - 24px));height:min(620px,calc(100vh - 110px));display:flex;flex-direction:column;background:var(--card);border:1px solid color-mix(in srgb,var(--line) 80%,transparent);border-radius:22px;box-shadow:0 30px 70px rgba(4,12,40,.38),0 2px 6px rgba(4,12,40,.12);overflow:hidden}
+@media(max-width:560px){.aipanel{right:8px;left:8px;width:auto;bottom:calc(8px + env(safe-area-inset-bottom,0px));height:min(86vh,720px)}}
+.aihead,.chead{display:flex;align-items:center;gap:10px;padding:14px 14px 14px 16px;color:#fff;background:linear-gradient(135deg,var(--b1),var(--b2))}
+.chead{margin:-18px -18px 0;border-radius:18px 18px 0 0}
+.aiav{flex:0 0 38px;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3)}
+.aiav svg{width:20px;height:20px;fill:#fff}
+.aiav.lg{width:54px;height:54px;border-radius:16px;margin:0 auto 10px;background:linear-gradient(135deg,var(--b1),var(--b2));border:0}
+.aiav.lg svg{width:28px;height:28px}
+.aiti{flex:1;min-width:0}.aiti b{display:block;font-size:15.5px;font-weight:700;line-height:1.2}
+.aiti small{display:flex;align-items:center;gap:6px;font-size:12px;opacity:.92;margin-top:2px}
+.aiti small i{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 3px rgba(74,222,128,.25)}
+.ib{width:34px;height:34px;border:0;border-radius:10px;background:rgba(255,255,255,.14);display:grid;place-items:center;color:#fff}
+.ib:hover{background:rgba(255,255,255,.26)}
+.ib svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#supMsgs{flex:1;overflow-y:auto;padding:16px 14px 6px;background:color-mix(in srgb,var(--chip) 38%,var(--card));scroll-behavior:smooth}
+.cbody{max-height:360px;min-height:180px;overflow-y:auto;padding:16px 4px 6px;scroll-behavior:smooth}
+.mrow{display:flex;gap:8px;align-items:flex-end;margin-bottom:12px}.mrow.u{justify-content:flex-end}
+.mav{flex:0 0 28px;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--b1),var(--b2))}
+.mav svg{width:15px;height:15px;fill:#fff}
+.mcol{display:flex;flex-direction:column;gap:3px;max-width:82%}.mrow.u .mcol{align-items:flex-end}
+.bub{width:fit-content;max-width:100%;padding:10px 14px;border-radius:16px;font-size:14.3px;line-height:1.55;margin:0;overflow-wrap:anywhere}
+.bub.u{background:linear-gradient(135deg,var(--b1),var(--b2));color:#fff;border-bottom-right-radius:5px;box-shadow:0 4px 12px color-mix(in srgb,var(--b1) 28%,transparent)}
+.bub.a{background:var(--card);border:1px solid var(--line);border-bottom-left-radius:5px;box-shadow:0 1px 2px rgba(15,40,100,.05)}
+.bub.a b{color:var(--ink)}
+.mt{font-size:11px;color:var(--mute);padding:0 4px}
+.dsep{text-align:center;margin:2px 0 12px}.dsep span{font-size:11.5px;font-weight:600;color:var(--mute);background:var(--chip);padding:3px 12px;border-radius:99px}
+.typing{display:flex;gap:4px;align-items:center;padding:14px 16px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--mute);opacity:.45}
+@media(prefers-reduced-motion:no-preference){.typing i{animation:blink 1.1s infinite}.typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}.aipanel{animation:rise .28s both}}
+@keyframes blink{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+.welcome{text-align:center;padding:14px 4px 4px}
+.welcome h3{font-size:18px;font-weight:800}.welcome p{color:var(--mute);font-size:13.5px;margin:4px 0 16px}
+.wgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:left}
+.wgrid button{display:flex;flex-direction:column;gap:2px;padding:11px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}
+.wgrid button:hover{border-color:var(--pri);box-shadow:0 6px 16px -8px color-mix(in srgb,var(--pri) 55%,transparent)}
+.wgrid b{font-size:13.5px}.wgrid span{font-size:12px;color:var(--mute)}
+#supChips,.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 14px 10px;scrollbar-width:none;background:color-mix(in srgb,var(--chip) 38%,var(--card))}
+.chips{padding:8px 0 0;background:none;flex-wrap:wrap;overflow:visible}
+#supChips:empty{display:none}
+#supChips::-webkit-scrollbar{display:none}
+#supChips button,.chips button{flex:0 0 auto;padding:6px 12px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--ink);font-size:12.5px;font-weight:600;white-space:nowrap}
+#supChips button:hover,.chips button:hover{border-color:var(--pri);color:var(--pri)}
+.supin{padding:10px 12px 10px;border-top:1px solid var(--line);background:var(--card);display:block}
+.comp{display:flex;align-items:center;gap:6px;padding:5px 5px 5px 14px;border:1.5px solid var(--line);border-radius:99px;background:var(--bg)}
+.comp:focus-within{border-color:var(--pri);box-shadow:0 0 0 3px color-mix(in srgb,var(--pri) 22%,transparent)}
+.comp input{flex:1;min-width:0;height:36px;border:0;background:none;padding:0;box-shadow:none!important;border-radius:0}
+.send{flex:0 0 38px;width:38px;height:38px;border:0;border-radius:50%;background:linear-gradient(135deg,var(--b1),var(--b2));display:grid;place-items:center}
+.send svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.send:disabled{opacity:.35;cursor:not-allowed}
+.aifoot{text-align:center;font-size:11.5px;color:var(--mute);margin:8px 0 0}
+.chatcard{overflow:hidden}
+@media print{.aifab,.aipanel{display:none!important}}
+@media print{body *{visibility:hidden}#cert,#cert *{visibility:visible}#cert{position:fixed;left:0;top:0;width:100%;box-shadow:none;background:#fff!important}#cert,#cert h2,#cert p,#cert div{color:#0f1b33!important}}
+</style>
+</head>
+<body>
+
+<!-- LOGIN / REGISTER -->
+<div id="login">
+ <div class="grid-bg"></div>
+ <div class="logo"><b>L</b>LearnPath</div>
+ <div class="form" id="authBox"></div>
+</div>
+
+<!-- APP -->
+<div class="shell" id="app" hidden>
+ <aside class="side">
+  <div class="logo"><b>L</b>LearnPath</div>
+  <nav class="nav" id="nav" aria-label="Main"></nav>
+ </aside>
+ <div class="content">
+  <header class="top"><div class="in"><h1 id="ptitle"></h1>
+   <div class="user"><span class="n" id="uname"></span><div class="av" id="uav"></div><button class="btn ghost sm" id="themeBtn" data-a="theme">Dark mode</button><button class="btn ghost sm" data-a="logout">Log out</button></div></div></header>
+  <main class="page" id="page"></main>
+ </div>
+ <button class="aifab" id="aiFab" data-a="supToggle" aria-label="Open AI assistant" aria-expanded="false"><span class="fabdot"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3zM18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9L18 15z"/></svg><span class="fablbl">Ask AI</span></button>
+ <section class="aipanel" id="aiPanel" role="dialog" aria-label="LearnPath AI assistant" hidden>
+  <header class="aihead">
+   <div class="aiav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3z"/></svg></div>
+   <div class="aiti"><b>LearnPath AI</b><small><i></i>Online · Study assistant</small></div>
+   <button class="ib" data-a="supClear" title="Clear conversation" aria-label="Clear conversation"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button>
+   <button class="ib" data-a="supToggle" title="Close" aria-label="Close assistant"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </header>
+  <div id="supMsgs" aria-live="polite"></div>
+  <div id="supChips"></div>
+  <div class="supin"><div class="comp"><input id="supq" maxlength="200" placeholder="Message LearnPath AI…" aria-label="Your message" autocomplete="off"><button class="send" id="supSendBtn" data-a="supSend" aria-label="Send message" disabled><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div><p class="aifoot">Answers come from your lessons, question bank and progress data.</p></div>
+ </section>
+</div>
+<script>
+/* ---------- Content catalogue (generated) ---------- */
+const TOPICS = {
+ "Algebra":["Math","equations variables polynomials factorization linear quadratic"],
+ "Geometry":["Math","shapes angles triangles circles area perimeter theorem"],
+ "Trigonometry":["Math","sine cosine tangent angles identities ratios"],
+ "Probability":["Math","chance events dice cards statistics random outcomes"],
+ "Newton’s Laws":["Science","force motion mass acceleration inertia physics"],
+ "Electricity":["Science","current voltage resistance circuits ohm physics"],
+ "Chemical Reactions":["Science","reactants products balancing equations acids bases chemistry"],
+ "Cell Biology":["Science","cell nucleus organelles dna biology mitosis"],
+ "Python Basics":["Programming","python variables loops functions coding syntax"],
+ "Data Structures":["Programming","list stack queue tree graph arrays algorithms coding"],
+ "Machine Learning Intro":["Programming","ai model training data prediction classification python"],
+ "Web Development":["Programming","html css javascript website frontend coding"],
+ "Grammar":["English","tenses nouns verbs sentences punctuation language"],
+ "Vocabulary":["English","words synonyms antonyms meaning idioms language"],
+ "Essay Writing":["English","essay paragraph writing structure thesis language"],
+ "Comprehension":["English","reading passage inference summary language"],
+ "Finance Basics":["Finance","budgeting saving interest banking money loans inflation tax"],
+ "Investing & Markets":["Finance","stocks mutual funds shares risk returns sip market investing"],
+ "Logical Reasoning":["Aptitude","puzzles series patterns reasoning logic aptitude coding decoding"]
+};
+const LV = {1:"Beginner",2:"Intermediate",3:"Advanced"};
+const TYPES = {video:12,notes:8,practice:15};
+const TORDER = {video:0,notes:1,practice:2};
+const ICON = {video:"Video",notes:"Notes",practice:"Practice"};
+const content = [];
+let id = 1;
+for (const [topic,[subject,kw]] of Object.entries(TOPICS))
+ for (const d of [1,2,3]) for (const [type,base] of Object.entries(TYPES))
+  content.push({id:id++,topic,subject,difficulty:d,type,duration:base+5*d,
+   title:`${topic}: ${LV[d]} ${type==="practice"?"practice questions":type}`,
+   text:`${subject} ${topic} ${kw} ${LV[d]} ${type}`.toLowerCase()});
+
+/* ---------- TF-IDF + cosine similarity ---------- */
+const tok = s => s.toLowerCase().match(/[a-z]+/g) || [];
+const df = {};
+content.forEach(c => { c.tokens = tok(c.text); new Set(c.tokens).forEach(w => df[w] = (df[w]||0)+1); });
+const idf = w => Math.log((content.length+1)/((df[w]||0)+1)) + 1;
+function vec(tokens){ const v = {}; tokens.forEach(w => v[w] = (v[w]||0) + 1); for (const w in v) v[w] *= idf(w); return v; }
+function cos(a,b){ let d=0,na=0,nb=0; for(const w in a){na+=a[w]*a[w]; if(b[w]) d+=a[w]*b[w];} for(const w in b) nb+=b[w]*b[w]; return na&&nb ? d/Math.sqrt(na*nb) : 0; }
+content.forEach(c => c.vec = vec(c.tokens));
+
+/* ---------- Engine ---------- */
+function analyze(scores){
+ return Object.entries(scores).map(([topic,score]) => {
+  const status = score < 50 ? "Weak" : score < 75 ? "Average" : "Strong";
+  return {topic,score,status,next: status==="Weak"?1:status==="Average"?2:3};
+ }).sort((a,b) => a.score-b.score);
+}
+const W = {sim:.35,need:.35,interest:.15,fit:.15};
+function recommend(s, n=6){
+ const perf = analyze(s.scores), st = {}, nx = {};
+ perf.forEach(p => {st[p.topic]=p.status; nx[p.topic]=p.next;});
+ const q = [];
+ perf.filter(p=>p.status==="Weak").forEach(p => q.push(...tok(p.topic+" "+TOPICS[p.topic][1]),...tok(p.topic+" "+TOPICS[p.topic][1]),...tok(p.topic+" "+TOPICS[p.topic][1])));
+ [...s.interests].forEach(t => {const x=tok(t+" "+TOPICS[t][1]); q.push(...x,...x);});
+ perf.filter(p=>p.status==="Average").forEach(p => q.push(...tok(p.topic)));
+ const qv = vec(q.length ? q : tok(Object.keys(TOPICS).join(" ")));
+ const need = {Weak:1,Average:.5,Strong:.1};
+ let res = content.filter(c => !s.done.has(c.id)).map(c => {
+  const sim = cos(qv,c.vec);
+  const nd = need[st[c.topic]] ?? .3;
+  const intr = s.interests.has(c.topic) ? 1 : 0;
+  const fit = 1 - Math.abs(c.difficulty - (nx[c.topic] ?? s.level)) / 2;
+  const comp = {sim:W.sim*sim, need:W.need*nd, interest:W.interest*intr, fit:W.fit*fit};
+  const score = comp.sim + comp.need + comp.interest + comp.fit;
+  return {...c, score, comp, why: explain(c, st[c.topic], s)};
+ }).sort((a,b) => b.score-a.score);
+ const cnt = {}; res = res.filter(c => (cnt[c.topic]=(cnt[c.topic]||0)+1) <= 2);
+ return res.slice(0,n);
+}
+function explain(c, status, s){
+ const r = [];
+ if (status==="Weak") r.push(`${c.topic} is a weak area for you`);
+ else if (status==="Average") r.push(`you can improve further in ${c.topic}`);
+ else if (status==="Strong") r.push(`you’re strong in ${c.topic}, so this is a challenge`);
+ if (s.interests.has(c.topic)) r.push("it matches your interests");
+ r.push(`${LV[c.difficulty]} difficulty suits your current level`);
+ return "Recommended because " + r.join(", ") + ".";
+}
+function learningPath(s){
+ const perf = analyze(s.scores);
+ let targets = perf.filter(p => p.status !== "Strong").map(p => p.topic);
+ [...s.interests].forEach(t => { if (!targets.includes(t)) targets.push(t); });
+ targets = targets.slice(0,3);
+ const nx = {}; perf.forEach(p => nx[p.topic] = p.next);
+ const steps = [];
+ targets.forEach(t => {
+  const start = nx[t] ?? s.level;
+  content.filter(c => c.topic===t && c.difficulty>=start && c.difficulty<=start+1 && !s.done.has(c.id))
+   .sort((a,b) => a.difficulty-b.difficulty || TORDER[a.type]-TORDER[b.type]).forEach(c => steps.push(c));
+ });
+ return steps;
+}
+
+
+/* ---------- Mock test question bank (topic|question|A|B|C|D|answer index|difficulty) ---------- */
+const EXP = `Subtract 6 from both sides: 2x = 8, so x = 4.
+x² − 9 is a difference of squares: a² − b² = (a − b)(a + b).
+Factorise: (x − 2)(x − 3) = 0, so x = 2 or 3.
+The interior angles of any triangle always add up to 180°.
+Area = πr² = (22/7) × 7 × 7 = 154.
+By Pythagoras: √(6² + 8²) = √100 = 10.
+sin 30° = 1/2 is a standard trigonometric value.
+This is the Pythagorean identity: sin²θ + cos²θ = 1 for every θ.
+At 45° the opposite and adjacent sides are equal, so tan 45° = 1.
+A fair coin has 2 equally likely outcomes, so P(head) = 1/2.
+One favourable outcome out of 6 gives 1/6.
+Outcomes are HH, HT, TH, TT. Only HH works, so 1/4.
+Force is measured in newtons (N), named after Isaac Newton.
+An object stays at rest or in uniform motion unless a force acts on it. This tendency is called inertia.
+F = ma = 5 × 2 = 10 N.
+Ohm’s law says voltage equals current times resistance: V = IR.
+Resistance is measured in ohms (Ω).
+I = V/R = 12/4 = 3 A.
+Each water molecule has 2 hydrogen atoms and 1 oxygen atom: H₂O.
+Reactants are the substances on the left of the arrow: H₂ and O₂.
+At 25°C a neutral solution such as pure water has pH 7.
+Mitochondria release energy (ATP) from food, so they are called the powerhouse of the cell.
+Most of a cell’s DNA is stored inside the nucleus.
+Mitosis makes two genetically identical daughter cells. Meiosis makes four different ones.
+** is the power operator, so 2 ** 3 = 2 × 2 × 2 = 8.
+Python uses the keyword def to define a function.
+range(3) gives 0, 1, 2. It starts at 0 and stops before 3.
+A stack removes the most recently added item first (LIFO).
+A queue serves items in the order they arrived (FIFO).
+Binary search halves the search space at each step, so it takes O(log n) time.
+House price is a continuous number, so predicting it is a regression task.
+Supervised learning trains on data that already has correct labels.
+Overfitting means the model memorised the training data and fails to generalise to new data.
+HTML is HyperText Markup Language, the standard markup for web pages.
+CSS (Cascading Style Sheets) controls the look and layout of a page.
+document.getElementById(id) returns the element that has that id.
+“Go” is irregular. Its simple past is “went”. “Gone” is the past participle.
+After “doesn’t” the main verb stays in its base form: “doesn’t like”.
+A noun names a thing or an idea. “Happiness” is an abstract noun.
+“Rapid” means quick, so its synonym is “fast”.
+“Ancient” means very old, so its opposite is “modern”.
+The idiom means something is very easy to do.
+The thesis statement presents the central argument of the essay.
+A topic sentence introduces the main point of the paragraph.
+A conclusion wraps up the key points and restates the thesis without adding new arguments.
+Inference means reaching a conclusion from clues and evidence in the text.
+The main idea is the central point the author wants to convey.
+A good summary is short and written in your own words.
+SI = P × R × T / 100 = 1000 × 10 × 2 / 100 = ₹200.
+Inflation is a general, sustained rise in prices, which reduces buying power.
+In the 50/30/20 rule, 50% goes to needs, 30% to wants and 20% to savings.
+A share is a unit of ownership in a company.
+A SIP lets you invest a fixed amount regularly in a mutual fund.
+Spreading money across different investments lowers the risk of a big loss.
+Each term doubles: 2, 4, 8, 16, 32.
+Apple, mango and banana are fruits. Potato is a vegetable.
+A > B and B > C, so C is the shortest.
+Square x + 1/x = 3: x² + 2 + 1/x² = 9, so x² + 1/x² = 7.
+Half the chord is 12 cm. Radius² = 12² + 5² = 169, so the radius is 13 cm.
+sin θ = 3/5 gives cos θ = 4/5 (a 3-4-5 triangle). tan θ = sin θ / cos θ = 3/4.
+A sum of 8 occurs for (2,6), (3,5), (4,4), (5,3), (6,2): 5 out of 36 outcomes.
+Net force = 50 − 20 = 30 N. a = F/m = 30/10 = 3 m/s².
+In parallel: 1/R = 1/6 + 1/6, so R = 3 Ω. Current I = 12/3 = 4 A.
+The balanced equation is 4Fe + 3O₂ → 2Fe₂O₃, so the coefficient of Fe is 4.
+In anaphase the sister chromatids are pulled apart toward opposite poles.
+A set keeps only unique values, so {1, 2, 2, 3} has 3 elements.
+A skewed BST can behave like a linked list, so a search takes O(n) in the worst case.
+An inline style overrides ID, class and element selectors (unless !important is used).
+“Neither” is singular here, so it takes “has”.
+“Ephemeral” describes something that lasts only a short time.
+Transition words and linking sentences connect ideas so the essay flows logically.
+Tone comes through the author’s word choice and style.
+Year 1: ₹11,000. Year 2: 11,000 × 1.1 = ₹12,100.
+Investors usually expect higher returns for taking on higher risk.
+The differences are 4, 6, 8, 10, 12, so the next term is 30 + 12 = 42.`.split("\n");
+const QS = `Algebra|Solve 2x + 6 = 14.|x = 3|x = 4|x = 5|x = 8|1|1
+Algebra|Factorize x² − 9.|(x − 3)²|(x − 3)(x + 3)|(x + 9)(x − 1)|x(x − 9)|1|2
+Algebra|What are the roots of x² − 5x + 6 = 0?|1 and 6|2 and 3|−2 and −3|5 and 1|1|2
+Geometry|What is the sum of the angles of a triangle?|90°|180°|270°|360°|1|1
+Geometry|Area of a circle of radius 7 (take π = 22/7)?|44|154|308|49|1|2
+Geometry|A right triangle has sides 6 and 8. What is the hypotenuse?|10|12|14|48|0|2
+Trigonometry|What is sin 30°?|1/2|√3/2|1|0|0|1
+Trigonometry|sin²θ + cos²θ equals?|0|1|2|tan θ|1|1
+Trigonometry|What is tan 45°?|0|1|√3|1/√3|1|2
+Probability|Probability of a head in one fair coin toss?|1/4|1/2|1|0|1|1
+Probability|Probability of getting a 6 on a fair die?|1/2|1/3|1/6|1/12|2|1
+Probability|Two coins are tossed. Probability of two heads?|1/2|1/4|1/3|3/4|1|2
+Newton’s Laws|SI unit of force?|Joule|Newton|Watt|Pascal|1|1
+Newton’s Laws|Newton’s first law is also called the law of?|Inertia|Gravitation|Momentum|Energy|0|1
+Newton’s Laws|Force needed to accelerate a 5 kg mass at 2 m/s²?|2.5 N|7 N|10 N|25 N|2|2
+Electricity|Ohm’s law is?|V = I/R|V = IR|V = I + R|V = R/I|1|1
+Electricity|SI unit of electrical resistance?|Ampere|Volt|Ohm|Watt|2|1
+Electricity|Current when 12 V is applied across 4 Ω?|3 A|8 A|16 A|48 A|0|2
+Chemical Reactions|Chemical formula of water?|HO₂|H₂O|H₂O₂|OH|1|1
+Chemical Reactions|In 2H₂ + O₂ → 2H₂O, the reactants are?|H₂O only|H₂ and O₂|O₂ only|None of these|1|1
+Chemical Reactions|pH of a neutral solution at 25°C?|0|7|10|14|1|2
+Cell Biology|The powerhouse of the cell is the?|Nucleus|Ribosome|Mitochondria|Golgi body|2|1
+Cell Biology|DNA is mainly found in the?|Nucleus|Cytoplasm|Cell wall|Vacuole|0|1
+Cell Biology|Which division gives two identical daughter cells?|Meiosis|Mitosis|Osmosis|Diffusion|1|2
+Python Basics|Output of print(2 ** 3)?|6|8|9|23|1|1
+Python Basics|Which keyword defines a function in Python?|func|define|def|fun|2|1
+Python Basics|What does list(range(3)) return?|[1, 2, 3]|[0, 1, 2]|[0, 1, 2, 3]|[3]|1|2
+Data Structures|Which structure follows Last In First Out?|Queue|Stack|Array|Graph|1|1
+Data Structures|Which structure follows First In First Out?|Stack|Tree|Queue|Heap|2|1
+Data Structures|Time complexity of binary search?|O(n)|O(log n)|O(n²)|O(1)|1|2
+Machine Learning Intro|Predicting house prices is what kind of task?|Classification|Regression|Clustering|Compression|1|1
+Machine Learning Intro|Training on labelled data is called?|Supervised learning|Unsupervised learning|Reinforcement learning|Data mining|0|2
+Machine Learning Intro|A model that does well on training data but poorly on new data is?|Underfitting|Overfitting|Regularized|Normalized|1|3
+Web Development|HTML stands for?|HyperText Markup Language|High Text Machine Language|Hyperlinks Text Mark Language|Home Tool Markup Language|0|1
+Web Development|CSS is used for?|Storing data|Styling web pages|Server logic|Networking|1|1
+Web Development|Which JavaScript call selects an element by its id?|document.getElementById()|document.query()|document.byId()|window.find()|0|2
+Grammar|Past tense of “go”?|goed|gone|went|going|2|1
+Grammar|Which sentence is correct?|She don’t like tea.|She doesn’t likes tea.|She doesn’t like tea.|She not like tea.|2|2
+Grammar|Which word is a noun?|quickly|happiness|beautiful|run|1|1
+Vocabulary|Synonym of “rapid”?|slow|fast|weak|quiet|1|1
+Vocabulary|Antonym of “ancient”?|old|modern|historic|aged|1|2
+Vocabulary|“A piece of cake” means?|Very easy|Delicious|Expensive|Difficult|0|2
+Essay Writing|Which part of an essay states the main argument?|Conclusion|Thesis statement|Reference list|Title|1|1
+Essay Writing|A body paragraph should begin with?|A clear topic sentence|Only a quotation|The conclusion|A question mark|0|2
+Essay Writing|A good conclusion should?|Add new arguments|Summarize points and restate the thesis|Copy the introduction|List references|1|2
+Comprehension|Drawing a conclusion from clues in a passage is called?|Inference|Summary|Paraphrase|Quotation|0|1
+Comprehension|The main idea of a passage is?|The first sentence always|The central point the author conveys|A minor detail|Only the title|1|1
+Comprehension|A good summary should be?|Longer than the passage|Brief and in your own words|Copied word for word|Full of opinions|1|2
+Finance Basics|Simple interest on ₹1,000 at 10% per year for 2 years?|₹100|₹200|₹210|₹1,200|1|1
+Finance Basics|What does inflation mean?|A general rise in prices over time|A fall in prices|Growth of a company|A government tax|0|1
+Finance Basics|The 50/30/20 budgeting rule suggests saving what share of income?|10%|20%|30%|50%|1|2
+Investing & Markets|A share represents?|Ownership in a company|A loan to a company|A bank deposit|A tax receipt|0|1
+Investing & Markets|SIP in mutual funds stands for?|Systematic Investment Plan|Simple Interest Payment|Stock Income Policy|Secure Investment Premium|0|1
+Investing & Markets|Diversification means?|Spreading money across different investments|Putting all money in one stock|Selling everything|Buying only gold|0|2
+Logical Reasoning|Find the next number: 2, 4, 8, 16, ?|24|30|32|64|2|1
+Logical Reasoning|Odd one out: Apple, Mango, Potato, Banana|Apple|Mango|Potato|Banana|2|1
+Logical Reasoning|A is taller than B, and B is taller than C. Who is the shortest?|A|B|C|Cannot say|2|2
+Algebra|If x + 1/x = 3, what is x² + 1/x²?|7|9|11|6|0|3
+Geometry|A chord 24 cm long is 5 cm from the centre of a circle. What is the radius?|12 cm|13 cm|17 cm|19 cm|1|3
+Trigonometry|If sin θ = 3/5 (θ acute), what is tan θ?|3/4|4/3|4/5|5/3|0|3
+Probability|Two dice are rolled. Probability that the sum is 8?|1/9|5/36|1/6|7/36|1|3
+Newton’s Laws|A 10 kg object is pushed with 50 N against a friction force of 20 N. Its acceleration?|2 m/s²|3 m/s²|5 m/s²|7 m/s²|1|3
+Electricity|Two 6 Ω resistors in parallel are connected to 12 V. Total current?|1 A|2 A|4 A|6 A|2|3
+Chemical Reactions|Balance Fe + O₂ → Fe₂O₃. What is the coefficient of Fe?|2|3|4|6|2|3
+Cell Biology|In which phase of mitosis do chromatids separate and move to opposite poles?|Prophase|Metaphase|Anaphase|Telophase|2|3
+Python Basics|Output of print(len({1, 2, 2, 3}))?|4|3|2|Error|1|3
+Data Structures|Worst-case time to search an unbalanced BST with n nodes?|O(1)|O(log n)|O(n)|O(n log n)|2|3
+Web Development|In CSS, which has the highest specificity?|Element selector|Class selector|ID selector|Inline style|3|3
+Grammar|Which sentence is correct?|Neither of the boys have finished.|Neither of the boys has finished.|Neither of the boys are finished.|Neither of the boys were finished.|1|3
+Vocabulary|Closest meaning of “ephemeral”?|Lasting|Short-lived|Ancient|Harmful|1|3
+Essay Writing|Best way to improve coherence between paragraphs?|Repeat the thesis in each one|Use transition words and linking sentences|Use longer sentences|Add more quotations|1|3
+Comprehension|An author’s tone is best identified by?|Word count|Word choice and style|The title only|Number of paragraphs|1|3
+Finance Basics|₹10,000 at 10% p.a. compounded annually for 2 years becomes?|₹12,000|₹12,100|₹12,200|₹11,000|1|3
+Investing & Markets|Which statement about risk and return is generally true?|Higher expected return comes with higher risk|Low-risk assets always give high returns|Risk and return are unrelated|Diversification increases risk|0|3
+Logical Reasoning|Find the next number: 2, 6, 12, 20, 30, ?|40|42|44|36|1|3`
+.split("\n").map((l,i) => { const p = l.split("|"); return {id:i,topic:p[0],q:p[1],o:p.slice(2,6),a:+p[6],d:+p[7],e:EXP[i]||""}; });
+
+/* ---------- Helpers & storage ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const mem = {};
+const store = {
+ get(k,s){ try{ return (s?sessionStorage:localStorage).getItem(k); }catch(e){ return mem[k]??null; } },
+ set(k,v,s){ try{ (s?sessionStorage:localStorage).setItem(k,v); }catch(e){ mem[k]=v; } },
+ del(k,s){ try{ (s?sessionStorage:localStorage).removeItem(k); }catch(e){ delete mem[k]; } }
+};
+const users = () => { try{ return JSON.parse(store.get("lp2_users")||"{}"); }catch(e){ return {}; } };
+async function hash(t){
+ try{ const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("lp2::"+t)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join(""); }
+ catch(e){ return btoa(unescape(encodeURIComponent(t))); }
+}
+const COL = {Weak:"var(--weak)",Average:"var(--avg)",Strong:"var(--strong)"};
+const TCOL = {video:"var(--pri)",notes:"var(--teal)",practice:"var(--avg)"};
+const SUBJ = ["Math","Science","Programming","English","Finance","Aptitude"];
+const COURSES = {
+ "B.Tech":["CSE","CST","CSBS","MAC","IoT","IT","AI","AI & ML","Data Science","ECE","EEE","Mechanical","Civil"],
+ "B.Sc":["Computer Science","Mathematics","Physics","Chemistry","Electronics","Data Science"],
+ "BCA":["General","Data Science","Cyber Security","Cloud Computing"],
+ "B.Com":["General","Accounting & Finance","Banking & Insurance"],
+ "BBA":["General","Finance","Marketing","Business Analytics"],
+ "Diploma":["Computer Engineering","Electronics","Mechanical","Civil"]};
+const COLLEGE_YEARS = Array.from({length:8},(_,i)=>"Semester "+(i+1));
+const SCHOOL_CLASSES = Array.from({length:7},(_,i)=>"Class "+(i+6));
+const SCHOOL_STREAMS = ["Science","Commerce","Arts"];
+const COLLEGE_GOALS = ["Semester exam preparation","Placement preparation","Internship preparation","Higher studies (GATE / CAT / GRE)","Skill building alongside college"];
+const SCHOOL_GOALS = ["School exam preparation","Board exam preparation","JEE / NEET foundation","Olympiads and competitions","Strengthen basics"];
+const goalList = k => k==="school" ? SCHOOL_GOALS : COLLEGE_GOALS;
+const yearList = k => k==="school" ? SCHOOL_CLASSES : COLLEGE_YEARS;
+const hasStream = p => p.kind==="college" ? !!p.course : (p.kind==="school" && ["Class 11","Class 12"].includes(p.year));
+const streamList = p => p.kind==="college" ? (COURSES[p.course]||[]) : SCHOOL_STREAMS;
+function fixProfile(p){
+ p.goals = Array.isArray(p.goals) ? p.goals : (p.goal ? [p.goal] : []); delete p.goal;
+ p.inst = p.inst || ""; p.email = typeof p.email==="string" ? p.email : ""; delete p.ptype;
+ if (!p.kind) p.kind = p.course ? "college" : "";
+ if (p.kind!=="college" || !COURSES[p.course]) p.course = "";
+ if (!p.kind || !yearList(p.kind).includes(p.year)) p.year = "";
+ if (!hasStream(p) || !streamList(p).includes(p.stream)) p.stream = "";
+ p.goals = p.goals.filter(g => goalList(p.kind).includes(g));
+ p.interests = (p.interests||[]).filter(i => interestMap(p.kind)[i]);
+}
+const INTERESTS = {
+ "Coding":["Python Basics","Data Structures"],"Web Development":["Web Development"],"Data Science & AI":["Machine Learning Intro","Probability"],
+ "Finance":["Finance Basics","Investing & Markets"],"Aptitude & Reasoning":["Logical Reasoning"],
+ "English & Communication":["Grammar","Vocabulary","Essay Writing","Comprehension"],"Core Science":["Electricity","Newton’s Laws","Chemical Reactions","Cell Biology"]
+};
+const SCHOOL_INTERESTS = {
+ "Mathematics":["Algebra","Geometry","Trigonometry","Probability"],
+ "Science":["Newton’s Laws","Electricity","Chemical Reactions","Cell Biology"],
+ "English":["Grammar","Vocabulary","Essay Writing","Comprehension"],
+ "Computer Basics":["Python Basics","Web Development"],
+ "Aptitude & Reasoning":["Logical Reasoning"]
+};
+const interestMap = k => k==="school" ? SCHOOL_INTERESTS : INTERESTS;
+const ALL_INTERESTS = {...INTERESTS, ...SCHOOL_INTERESTS};
+const subjOf = t => TOPICS[t][0];
+const fmtDate = ts => new Date(ts).toLocaleDateString("en-IN",{day:"numeric",month:"short"});
+let D = null, phone = null, page = "dashboard", T = null, timer = null, RV = null, rvf = "all", AIP = null;
+const save = () => { if (D) store.set("lp2_data_"+phone, JSON.stringify(D)); };
+
+/* ---------- Derived data ---------- */
+const mastery = () => { const m = {}; for (const [t,[c,n]] of Object.entries(D.stats)) if (n>0) m[t] = Math.round(c/n*100); return m; };
+const autoLevel = () => { const v = Object.values(mastery()); if (!v.length) return 1; const a = avg(v); return a<50?1:a<75?2:3; };
+const cur = () => ({name:D.profile.name, level:autoLevel(), interests:new Set(D.profile.interests.flatMap(i => ALL_INTERESTS[i] || [])), scores:mastery(), done:new Set(D.done)});
+const avg = a => a.length ? Math.round(a.reduce((x,y)=>x+y,0)/a.length) : 0;
+function insights(){
+ const out = [], m = analyze(mastery()), h = D.hist;
+ if (!h.length) return [["Take your first mock test so the AI coach can find your weak topics.","var(--pri)"]];
+ const w = m[0], s = m[m.length-1];
+ if (w && w.status!=="Strong") out.push([`Your weakest topic is <b>${w.topic}</b> (${w.score}%). Start with its ${w.status==="Weak"?"Beginner":"Intermediate"} lessons.`,"var(--weak)"]);
+ if (s && s.status==="Strong") out.push([`<b>${s.topic}</b> is your strongest topic (${s.score}%). Try its Advanced practice.`,"var(--strong)"]);
+ if (h.length>1){ const d = h[h.length-1].pct - h[h.length-2].pct;
+  out.push([d>=0 ? `Your last test score is <b>${d} points higher</b> than the one before. Keep going.` : `Your last test score is <b>${-d} points lower</b>. Review the weak topics before the next test.`, d>=0?"var(--strong)":"var(--avg)"]); }
+ const secs = avg(h.map(x => x.secs/x.total)), acc = avg(h.map(x=>x.pct));
+ if (secs<20 && acc<60) out.push(["You answer very quickly but accuracy is low. Slow down and read each option.","var(--avg)"]);
+ const untested = Object.keys(TOPICS).length - m.length;
+ if (untested>0) out.push([`${untested} topics have not been tested yet. A full mock test will cover them.`,"var(--pri)"]);
+ return out.slice(0,4);
+}
+
+/* ---------- Auth ---------- */
+let authMode = "login", pending = null;
+function authView(){
+ const b = $("authBox");
+ if (authMode==="otp"){
+  b.innerHTML = `<h2>Verify your phone</h2><p class="sub">Enter the 6-digit code for +91 ${esc(pending.phone)}.</p>
+  <div class="otpbox">Your OTP: <b>${pending.otp}</b></div>
+  <label class="f" for="otp">OTP</label><input id="otp" inputmode="numeric" maxlength="6" autocomplete="one-time-code">
+  <div class="err" id="err" role="alert"></div>
+  <button class="btn" data-a="verify">Verify and create account</button>
+  <div class="acts" style="margin-top:10px"><button class="btn ghost sm" data-a="resend">Resend code</button><button class="btn ghost sm" data-a="back">Change number</button></div>`;
+  return;
+ }
+ const reg = authMode==="reg";
+ b.innerHTML = `<h2>${reg?"Create student account":"Welcome back"}</h2><p class="sub">${reg?"Register with your phone number.":"Log in with your phone number."}</p>
+ <div class="seg" role="tablist"><button role="tab" data-a="mode" data-m="login" aria-selected="${!reg}">Log in</button><button role="tab" data-a="mode" data-m="reg" aria-selected="${reg}">Register</button></div>
+ ${reg?`<label class="f" for="rn">Full name</label><input id="rn" autocomplete="name">`:""}
+ <label class="f" for="ph">Mobile number</label><div class="ph"><div>+91</div><input id="ph" inputmode="numeric" maxlength="10" placeholder="10-digit number" autocomplete="tel-national"></div>
+
+ <label class="f" for="pw">Password</label><div class="pwrap"><input id="pw" type="password" autocomplete="${reg?"new-password":"current-password"}" placeholder="At least 6 characters"><button type="button" data-a="showpw">Show</button></div>
+ <div class="err" id="err" role="alert"></div>
+ <button class="btn" data-a="${reg?"sendotp":"login"}">${reg?"Send OTP":"Log in"}</button>
+ `;
+}
+const fail = m => { const e = $("err"); if (e) e.textContent = m; };
+const genOtp = () => String(100000 + (crypto.getRandomValues(new Uint32Array(1))[0] % 900000));
+async function doLogin(){
+ const p = $("ph").value.trim(), pw = $("pw").value;
+ if (!/^[6-9]\d{9}$/.test(p)) return fail("Enter a valid 10-digit mobile number.");
+ const u = users()[p]; if (!u) return fail("No account for this number. Register first.");
+ if (u.h !== await hash(pw)) return fail("Wrong password. Try again.");
+ enter(p);
+}
+async function doSendOtp(){
+ const nm = $("rn").value.trim(), p = $("ph").value.trim(), pw = $("pw").value;
+ if (nm.length<2) return fail("Enter your full name.");
+ if (!/^[6-9]\d{9}$/.test(p)) return fail("Enter a valid 10-digit mobile number starting with 6, 7, 8 or 9.");
+ if (pw.length<6) return fail("Password must be at least 6 characters.");
+ if (users()[p]) return fail("This number is already registered. Log in instead.");
+ pending = {name:nm, phone:p, h:await hash(pw), otp:genOtp()};
+ authMode = "otp"; authView();
+}
+function doVerify(){
+ if ($("otp").value.trim() !== pending.otp) return fail("That code is not correct. Check the code shown above.");
+ const u = users(); u[pending.phone] = {h:pending.h}; store.set("lp2_users", JSON.stringify(u));
+ phone = pending.phone;
+ D = {profile:{name:pending.name,phone:pending.phone,kind:"",inst:"",course:"",year:"",stream:"",goals:[],email:"",interests:[],joined:Date.now()},hist:[],stats:{},done:[],minutes:0,log:[]};
+ save(); pending = null; enter(phone, true);
+}
+function enter(p, fresh){
+ phone = p; store.set("lp2_session", p, true);
+ if (!fresh){ try{ D = JSON.parse(store.get("lp2_data_"+p)); }catch(e){ D = null; } }
+ if (!D) return logout();
+ D.profile.interests = (D.profile.interests||[]).filter(i => ALL_INTERESTS[i]);
+ fixProfile(D.profile);
+ page = "profile"; T = null; chat = []; rtab = "you"; ptab = "road"; gtab = "over"; calM = 0; ptopic = null; LES = null; CERT = null; $("aiPanel").hidden = true; supRender();
+ $("login").hidden = true; $("app").hidden = false; window.scrollTo(0,0); render();
+}
+function logout(){
+ clearInterval(timer); store.del("lp2_session", true); D = null; phone = null; T = null; authMode = "login";
+ $("app").hidden = true; $("login").hidden = false; authView();
+}
+
+/* ---------- Mock test ---------- */
+const shuffle = a => { a = [...a]; for (let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; };
+const DIFF = {1:"Easy",2:"Medium",3:"Hard"};
+const lvOf = s => s===null||s<40 ? 1 : s<70 ? 2 : 3;
+const seenQs = () => new Set(D.hist.flatMap(h => (h.rev||[]).map(r => r.q)));
+const pool = (sub, top, df) => QS.filter(q => (sub==="All"||subjOf(q.topic)===sub) && (top==="All"||q.topic===top) && (df==="all"||q.d===+df));
+const topicOpts = s => `<option value="All">All topics</option>` + Object.keys(TOPICS).filter(t => s==="All"||subjOf(t)===s).map(t => `<option>${esc(t)}</option>`).join("");
+const revBtn = x => x.rev ? `<button class="btn sm ghost" data-a="review" data-i="${D.hist.indexOf(x)}">Review</button>` : `<span class="meta">Not saved</span>`;
+function updAvail(){ const el = $("avail"); if (!el) return; const n = pool($("scope").value,$("topic").value,$("diff").value).length;
+ el.textContent = n ? `${n} questions available for this selection.` : "No questions available for this selection."; const c = $("cmsg"); if (c) c.textContent = ""; }
+function testForm(id){ if (id==="scope") $("topic").innerHTML = topicOpts($("scope").value); if (id==="tmode") $("tcw").hidden = $("tmode").value!=="total"; updAvail(); }
+function begin(qs, o){
+ T = {qs, ans:Array(qs.length).fill(null), i:0, t0:Date.now(), limit:o.limit, scope:o.scope||"All", label:o.label, mode:o.mode||"custom", note:o.note||"", lesson:o.lesson, res:null};
+ RV = null; rvf = "all"; clearInterval(timer); timer = setInterval(tick, 1000); render();
+}
+function startCustom(){
+ const sub = $("scope").value, top = $("topic").value, df = $("diff").value, want = Math.max(1, Math.min(50, +$("nq").value||10));
+ const qs = shuffle(pool(sub,top,df)).slice(0,want);
+ if (!qs.length){ $("cmsg").textContent = "No questions match this selection. Try another difficulty or topic."; return; }
+ const m = $("tmode").value, limit = m==="none" ? 0 : m==="total" ? Math.max(1, Math.min(180, +$("tmin").value||10))*60 : qs.length*(+m);
+ const label = [sub==="All"?"All subjects":sub, top!=="All"?top:null, df==="all"?"Mixed":DIFF[df]].filter(Boolean).join(" · ");
+ begin(qs, {scope:sub, label, limit, note: qs.length<want ? `Only ${qs.length} questions match your selection, so this test has ${qs.length}.` : ""});
+}
+/* AI next test: more questions from weak topics (and ones missed last time), easier level for weaker topics, unseen questions first */
+function aiPlan(n=10){
+ const m = mastery(), seen = seenQs(), h = D.hist, last = h.length ? h[h.length-1].per : {};
+ const tops = Object.keys(TOPICS).map(t => { const s = m[t]===undefined ? null : m[t];
+  let w = s===null ? .3 : (100-s)/100; if (last[t] && last[t][0]<last[t][1]) w += .15;
+  return {t, s, w:w+Math.random()*.02, d:lvOf(s)}; }).sort((a,b) => b.w-a.w).slice(0,6);
+ const sum = tops.reduce((a,x) => a+x.w, 0), picked = [], used = new Set();
+ tops.forEach(x => { const k = Math.max(1, Math.round(x.w/sum*n));
+  shuffle(QS.filter(q => q.topic===x.t)).sort((a,b) => (seen.has(a.q)-seen.has(b.q)) || (Math.abs(a.d-x.d)-Math.abs(b.d-x.d))).slice(0,k).forEach(q => {picked.push(q); used.add(q.id);}); });
+ if (picked.length<n){ const pref = new Set(tops.map(x=>x.t)); shuffle(QS.filter(q => !used.has(q.id))).sort((a,b) => pref.has(b.topic)-pref.has(a.topic)).slice(0,n-picked.length).forEach(q => picked.push(q)); }
+ const qs = picked.slice(0,n), by = {}; qs.forEach(q => by[q.topic] = (by[q.topic]||0)+1);
+ const rows = Object.entries(by).map(([t,c]) => { const s = m[t]===undefined ? null : m[t]; return {t, s, n:c, d:lvOf(s)}; }).sort((a,b) => (a.s===null)-(b.s===null) || (a.s||0)-(b.s||0));
+ const wk = rows.filter(r => r.s!==null && r.s<50).map(r => r.t);
+ const reason = !h.length ? "No test history yet, so AI starts with a mixed diagnostic test. Your result will shape the next suggestion."
+  : wk.length ? `Based on your results, AI will focus on your weak topics (${wk.slice(0,3).join(", ")}) with easier questions first, plus a few from topics you have not tested.`
+  : "Your tested topics look fine, so AI adds harder questions and topics you have not tested yet.";
+ return {qs, rows, reason};
+}
+function getAI(){ const k = phone+":"+D.hist.length; if (!AIP || AIP.key!==k) AIP = {key:k, ...aiPlan()}; return AIP; }
+const aiHint = () => { const a = getAI(); return D.hist.length ? "AI suggests your next test on: " + a.rows.slice(0,3).map(r=>r.t).join(", ") + "." : ""; };
+function tick(){
+ if (!T || T.res) return clearInterval(timer);
+ const used = Math.floor((Date.now()-T.t0)/1000), el = $("timer"), left = T.limit ? T.limit-used : used, v = Math.max(left,0);
+ if (el){ el.textContent = `${String(Math.floor(v/60)).padStart(2,"0")}:${String(v%60).padStart(2,"0")}`; el.classList.toggle("low", !!T.limit && left<=30); el.title = T.limit ? "Time left" : "Time elapsed (no limit)"; }
+ if (T.limit && left<=0) submitTest();
+}
+function submitTest(){
+ clearInterval(timer);
+ const el = Math.round((Date.now()-T.t0)/1000), secs = T.limit ? Math.min(T.limit, el) : el, per = {};
+ let correct = 0;
+ T.qs.forEach((q,i) => { const ok = T.ans[i]===q.a; per[q.topic] = per[q.topic]||[0,0]; per[q.topic][1]++; if (ok){ per[q.topic][0]++; correct++; } });
+ for (const [t,[c,n]] of Object.entries(per)){ const s = D.stats[t]||[0,0]; D.stats[t] = [s[0]+c, s[1]+n]; }
+ const pct = Math.round(correct/T.qs.length*100), rev = T.qs.map((q,i) => ({q:q.q, o:q.o, a:q.a, u:T.ans[i], t:q.topic, d:q.d, e:q.e}));
+ D.hist.push({ts:Date.now(), scope:T.scope, label:T.label, mode:T.mode, total:T.qs.length, correct, pct, secs, per, rev});
+ D.hist.forEach((h,i) => { if (i < D.hist.length-20) delete h.rev; });
+ D.minutes += Math.max(1, Math.round(secs/60));
+ D.log.push({ts:Date.now(), txt:`Mock test (${T.label}): ${correct}/${T.qs.length}, ${pct}%`});
+ if (T.lesson && pct>=60){ doneLesson(T.lesson); T.lessonDone = true; }
+ T.res = {correct, pct, secs, per}; T.rev = rev; AIP = null; save(); render();
+}
+function revList(rev){
+ const list = rev.map((r,i) => ({...r, i})).filter(r => rvf==="all" || r.u!==r.a);
+ return list.length ? list.map(r => { const ok = r.u===r.a;
+  return `<div class="rev"><b>${r.i+1}. ${esc(r.q)}</b> <span class="bd">${esc(r.t)}</span> <span class="bd">${DIFF[r.d]}</span> <span class="bd t" style="--c:${ok?"var(--strong)":"var(--weak)"}">${ok?"Correct":r.u===null?"Not answered":"Wrong"}</span>
+  <div style="margin-top:10px">${r.o.map((o,j) => `<div class="opt ${j===r.a?"ok":j===r.u?"bad":""}" style="margin-bottom:6px;cursor:default"><i>${"ABCD"[j]}</i>${esc(o)}${j===r.a?" (correct answer)":j===r.u?" (your answer)":""}</div>`).join("")}</div>
+  <div class="ins" style="--c:var(--pri);margin:8px 0 0"><div><b>Explanation:</b> ${esc(r.e||"No explanation available.")}</div></div></div>`; }).join("")
+  : `<div class="empty">No mistakes here. Great work.</div>`;
+}
+const reviewCard = (rev, title) => `<div class="card"><div class="qhead"><h2 style="margin:0">${title}</h2><div class="acts"><button class="btn sm ${rvf==="all"?"":"ghost"}" data-a="rvf" data-f="all">All questions</button><button class="btn sm ${rvf==="all"?"ghost":""}" data-a="rvf" data-f="wrong">Mistakes only</button></div></div>${revList(rev)}</div>`;
+function pReview(){
+ const h = D.hist[RV]; if (!h || !h.rev){ RV = null; return pHome(); }
+ return `<div class="acts" style="margin-bottom:14px"><button class="btn ghost" data-a="rvback">Back to Mock Tests</button></div><div class="card" style="margin-bottom:16px"><h2>${esc(h.label||h.scope)} <small>${fmtDate(h.ts)} · ${h.correct}/${h.total} (${h.pct}%)</small></h2><p class="meta">Every question with the correct answer and an explanation.</p></div>${reviewCard(h.rev,"Answer review")}`;
+}
+function pHome(){
+ const h = D.hist, ai = getAI();
+ const rows = ai.rows.map(x => `<tr><td><b>${esc(x.t)}</b></td><td style="font-weight:700;color:${x.s===null?"var(--mute)":COL[stOf(x.s)]}">${x.s===null?"Not tested":x.s+"%"}</td><td>${x.n}</td><td>${DIFF[x.d]}</td></tr>`).join("");
+ const prev = h.length ? `<div class="scroll"><table><thead><tr><th>Date</th><th>Test</th><th>Score</th><th>Review</th></tr></thead><tbody>${[...h].reverse().slice(0,8).map(x => `<tr><td>${fmtDate(x.ts)}</td><td>${esc(x.label||(x.scope==="All"?"All subjects":x.scope))}</td><td><b>${x.correct}/${x.total}</b> (${x.pct}%)</td><td>${revBtn(x)}</td></tr>`).join("")}</tbody></table></div>` : `<div class="empty">Your tests will appear here. After every test you can review each answer with its explanation.</div>`;
+ return `<div class="card acc" style="--c:var(--teal);margin-bottom:16px"><h2>AI suggested next test <small>${ai.qs.length} questions · 60 sec each</small></h2><p class="meta" style="margin-bottom:10px">${ai.reason}</p><div class="scroll"><table><thead><tr><th>Topic</th><th>Your score</th><th>Questions</th><th>Level</th></tr></thead><tbody>${rows}</tbody></table></div><button class="btn" style="margin-top:14px" data-a="startai">Start AI test</button></div>
+ <div class="grid g2"><div class="card"><h2>Custom mock test</h2>
+ <label class="f" for="scope">Subject</label><select id="scope"><option value="All">All subjects</option>${SUBJ.map(s=>`<option>${s}</option>`).join("")}</select>
+ <label class="f" for="topic">Topic</label><select id="topic">${topicOpts("All")}</select>
+ <label class="f" for="diff">Difficulty</label><select id="diff"><option value="all">Mixed (all levels)</option><option value="1">Easy</option><option value="2">Medium</option><option value="3">Hard</option></select>
+ <label class="f" for="nq">Number of questions</label><input id="nq" type="number" min="1" max="50" value="10" inputmode="numeric">
+ <label class="f" for="tmode">Timer</label><select id="tmode"><option value="30">Fast: 30 sec per question</option><option value="60" selected>Standard: 60 sec per question</option><option value="90">Relaxed: 90 sec per question</option><option value="total">Custom total time</option><option value="none">No timer</option></select>
+ <div id="tcw" hidden><label class="f" for="tmin">Total time (minutes)</label><input id="tmin" type="number" min="1" max="180" value="10" inputmode="numeric"></div>
+ <p class="meta" id="avail" style="margin:12px 0"></p><div class="err" id="cmsg" role="alert"></div>
+ <button class="btn" data-a="start">Start test</button></div>
+ <div class="card"><h2>Previous tests</h2>${prev}</div></div>`;
+}
+function seedDemo(){
+ const mk = (d, scope, per) => { let c=0,n=0; for (const v of Object.values(per)){ c+=v[0]; n+=v[1]; } return {ts:Date.now()-d*864e5, scope, total:n, correct:c, pct:Math.round(c/n*100), secs:n*38, per}; };
+ D.hist = [
+  mk(21,"All",{"Algebra":[1,3],"Probability":[1,3],"Python Basics":[2,3],"Cell Biology":[1,3],"Grammar":[2,3]}),
+  mk(14,"All",{"Algebra":[1,2],"Data Structures":[1,2],"Chemical Reactions":[1,3],"Vocabulary":[2,3],"Python Basics":[3,3]}),
+  mk(7,"All",{"Algebra":[2,3],"Probability":[2,3],"Cell Biology":[2,3],"Machine Learning Intro":[2,3],"Essay Writing":[1,3]}),
+  mk(2,"All",{"Algebra":[2,3],"Data Structures":[2,3],"Chemical Reactions":[2,3],"Grammar":[3,3],"Python Basics":[3,3]})];
+ D.stats = {}; D.hist.forEach(h => { for (const [t,[c,n]] of Object.entries(h.per)){ const s = D.stats[t]||[0,0]; D.stats[t] = [s[0]+c, s[1]+n]; } });
+ D.minutes = 96; D.log = D.hist.map(h => ({ts:h.ts, txt:`Mock test: ${h.correct}/${h.total}, ${h.pct}%`}));
+ save(); render();
+}
+
+/* ---------- Charts ---------- */
+function chart(vals){
+ const W=600,H=230,p=36, x = i => vals.length===1 ? W/2 : p+i*(W-2*p)/(vals.length-1), y = v => H-p-(v/100)*(H-2*p);
+ let g = [0,25,50,75,100].map(v => `<line x1="${p}" x2="${W-p}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${p-8}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="var(--mute)">${v}</text>`).join("");
+ const pts = vals.map((v,i) => `${x(i)},${y(v)}`).join(" ");
+ const dots = vals.map((v,i) => `<circle cx="${x(i)}" cy="${y(v)}" r="5" fill="var(--pri)"><title>Test ${i+1}: ${v}%</title></circle><text x="${x(i)}" y="${y(v)-11}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">${v}</text><text x="${x(i)}" y="${H-12}" text-anchor="middle" font-size="11" fill="var(--mute)">T${i+1}</text>`).join("");
+ return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Score trend over mock tests">${g}<polyline points="${pts}" fill="none" stroke="var(--pri)" stroke-width="3" stroke-linejoin="round"/>${dots}</svg>`;
+}
+const bars = list => list.map(x => `<div class="bar"><span>${x.topic}</span><div class="track" style="--c:${COL[x.status]}"><i style="width:${x.score}%"></i></div><span class="v">${x.score}%</span></div>`).join("");
+const kpi = (v,l,c) => `<div class="card kpi" style="--c:${c}"><b>${v}</b><small>${l}</small></div>`;
+function kpis(){
+ const h = D.hist, sc = h.map(x=>x.pct);
+ return `<div class="grid g4">${kpi(h.length,"Tests taken","var(--pri)")}${kpi(h.length?avg(sc)+"%":"–","Average score","var(--teal)")}${kpi(h.length?Math.max(...sc)+"%":"–","Best score","var(--strong)")}${kpi(D.done.length,"Lessons completed","var(--avg)")}</div>`;
+}
+const recCard = c => `<article class="item" style="--c:${TCOL[c.type]}"><h3>${c.title}</h3><span class="score" title="Match score">${c.score.toFixed(2)}</span><div class="badges"><span class="bd t">${ICON[c.type]}</span><span class="bd">${c.subject}</span><span class="bd">${LV[c.difficulty]}</span><span class="bd">${c.duration} min</span></div><p class="why">${c.why}</p><button class="btn sm" data-a="done" data-id="${c.id}">Mark as completed</button></article>`;
+
+/* ---------- Pages ---------- */
+
+const NAVICO = {profile:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/>',dashboard:'<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',test:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>',recs:'<path d="M12 3l2.2 5.3L20 9l-4.3 3.9L17 19l-5-3-5 3 1.3-6.1L4 9l5.8-.7z"/>',path:'<circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/>',progress:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'};
+const PAGES = [["profile","My Profile"],["dashboard","Dashboard"],["test","Mock Tests"],["recs","AI Recommendations"],["path","Learning Path"],["progress","Progress Tracker"]];
+function render(){
+ if (!D) return;
+ $("nav").innerHTML = PAGES.map(([k,l]) => `<button data-a="nav" data-p="${k}" ${page===k?'aria-current="page"':""}><svg viewBox="0 0 24 24" aria-hidden="true">${NAVICO[k]}</svg>${l}</button>`).join(""); syncTheme();
+ $("ptitle").textContent = PAGES.find(p=>p[0]===page)[1];
+ $("uname").textContent = D.profile.name; $("uav").textContent = D.profile.name.trim().charAt(0).toUpperCase();
+ $("page").innerHTML = ({dashboard:pDash,test:pTest,recs:pRecs,path:pPath,progress:pProg,profile:pProfile})[page]();
+ if (page==="test" && T && !T.res) tick();
+ if (page==="test" && !T && RV===null) updAvail();
+}
+const greet = () => { const h = new Date().getHours(); return h<12 ? "Good morning" : h<17 ? "Good afternoon" : "Good evening"; };
+const dayKey = t => { const d = new Date(t); return d.getFullYear()+"-"+d.getMonth()+"-"+d.getDate(); };
+const stOf = v => v<50 ? "Weak" : v<75 ? "Average" : "Strong";
+const activity = () => { const m = {}; D.log.forEach(l => { const k = dayKey(l.ts); m[k] = (m[k]||0)+1; }); return m; };
+function streak(){ const a = activity(); let n = 0, d = new Date(); if (!a[dayKey(d)]) d.setDate(d.getDate()-1); while (a[dayKey(d)]){ n++; d.setDate(d.getDate()-1); } return n; }
+function readiness(){ const mv = Object.values(mastery()); if (!mv.length) return null;
+ const acc = avg(mv), cov = Math.round(mv.length/Object.keys(TOPICS).length*100), prac = Math.min(100, D.done.length*10);
+ return {score:Math.round(.6*acc + .25*cov + .15*prac), acc, cov, prac}; }
+const tierOf = v => v<40 ? "Getting started" : v<60 ? "Developing" : v<80 ? "Proficient" : "Excellent";
+function ring(v, col, big, sub, label){ const r=52, c=2*Math.PI*r;
+ return `<svg class="ring" viewBox="0 0 130 130" role="img" aria-label="${label}"><circle cx="65" cy="65" r="${r}" fill="none" stroke="var(--chip)" stroke-width="12"/><circle cx="65" cy="65" r="${r}" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-Math.min(v,100)/100)}" transform="rotate(-90 65 65)"/><text x="65" y="66" text-anchor="middle" font-size="28" font-weight="800" fill="var(--ink)">${big}</text><text x="65" y="85" text-anchor="middle" font-size="11" fill="var(--mute)">${sub}</text></svg>`; }
+function radar(){
+ const vals = SUBJ.map(sj => { let c=0,n=0; for (const [t,[a,b]] of Object.entries(D.stats)) if (subjOf(t)===sj){ c+=a; n+=b; } return n ? Math.round(c/n*100) : 0; });
+ const cx=160, cy=142, R=92, N=SUBJ.length, pt = (i,r) => { const a = -Math.PI/2 + i*2*Math.PI/N; return [(cx+r*Math.cos(a)).toFixed(1), (cy+r*Math.sin(a)).toFixed(1)]; };
+ const grid = [25,50,75,100].map(l => `<polygon points="${SUBJ.map((_,i)=>pt(i,R*l/100).join(",")).join(" ")}" fill="none" stroke="var(--line)"/>`).join("");
+ const axes = SUBJ.map((sj,i) => { const [x,y] = pt(i,R), [lx,ly] = pt(i,R+17); return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--line)"/><text x="${lx}" y="${+ly+4}" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--mute)">${sj}</text>`; }).join("");
+ const poly = vals.map((v,i) => pt(i,R*v/100).join(",")).join(" ");
+ const dots = vals.map((v,i) => { const [x,y] = pt(i,R*v/100); return `<circle cx="${x}" cy="${y}" r="4" fill="var(--pri)"><title>${SUBJ[i]}: ${v}%</title></circle>`; }).join("");
+ return `<svg class="chart" viewBox="0 0 320 285" role="img" aria-label="Subject accuracy radar">${grid}${axes}<polygon points="${poly}" fill="var(--pri)" fill-opacity=".22" stroke="var(--pri)" stroke-width="2.5" stroke-linejoin="round"/>${dots}</svg>`; }
+function heatmap(){
+ const a = activity(), now = new Date(); now.setHours(0,0,0,0);
+ const start = new Date(now); start.setDate(now.getDate() - (12*7 + now.getDay()));
+ let cells = ""; for (let i=0;i<91;i++){ const d = new Date(start); d.setDate(start.getDate()+i);
+  if (d>now){ cells += `<i class="hc x"></i>`; continue; }
+  const n = a[dayKey(d)]||0; cells += `<i class="hc l${Math.min(n,3)}" title="${fmtDate(d)}: ${n} ${n===1?"activity":"activities"}"></i>`; }
+ return `<div class="heat" role="img" aria-label="Study activity over the last 13 weeks">${cells}</div><div class="hleg meta">Less <i class="hc l0"></i><i class="hc l1"></i><i class="hc l2"></i><i class="hc l3"></i> More</div>`; }
+const spark = v => { if (v.length<2) return ""; const x = i => i*100/(v.length-1), y = a => 26-(a/100)*24;
+ return `<svg viewBox="0 0 100 28" class="spk" preserveAspectRatio="none" aria-hidden="true"><polyline points="${v.map((a,i)=>x(i).toFixed(1)+","+y(a).toFixed(1)).join(" ")}" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>`; };
+const dk = (v,l,c,sub,extra="") => `<div class="card kpi" style="--c:${c}"><b>${v}</b><small>${l}</small><div class="ksub">${sub}</div>${extra}</div>`;
+function dkpis(){ const h = D.hist, sc = h.map(x=>x.pct), last = h[h.length-1];
+ const dl = h.length ? "Across "+h.length+(h.length===1?" test":" tests") : "No tests yet";
+ return `<div class="grid g4">${dk(h.length,"Tests taken","var(--pri)",last?"Last on "+fmtDate(last.ts):"No tests yet")}${dk(h.length?avg(sc)+"%":"–","Average score","var(--teal)",dl,`<div style="color:var(--teal)">${spark(sc.slice(-8))}</div>`)}${dk(h.length?Math.max(...sc)+"%":"–","Best score","var(--strong)","Aim for 75% or more")}${dk(D.done.length,"Lessons completed","var(--avg)",Math.round(D.done.length/content.length*100)+"% of the catalogue")}</div>`; }
+let trendN = 10;
+function trendSvg(it){
+ const n = it.length, W = Math.max(640, 72*n+90), H = 300, pl = 46, pr = 26, pt = 30, pb = 76, yb = H-pb, yt = pt;
+ const x = i => n===1 ? W/2 : pl+i*(W-pl-pr)/(n-1), y = v => yb-(v/100)*(yb-yt);
+ const grid = [0,25,50,75,100].map(v => { const t = v===75; return `<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="${t?"var(--strong)":"var(--line)"}"${t?' stroke-dasharray="6 5"':""}/><text x="${pl-8}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="${t?"var(--strong)":"var(--mute)"}">${v}%</text>`; }).join("")
+  + `<text x="${W-pr}" y="${y(75)-6}" text-anchor="end" font-size="11" font-weight="700" fill="var(--strong)">Target</text>`;
+ const line = n>1 ? `<polyline points="${it.map((q,i)=>x(i)+","+y(q.pct)).join(" ")}" fill="none" stroke="var(--pri)" stroke-width="3" stroke-linejoin="round"/>` : "";
+ const pts = it.map((q,i) => { const sj = q.scope==="All" ? "All subjects" : esc(q.scope), cx = x(i), cy = y(q.pct);
+  return `<g><circle cx="${cx}" cy="${cy}" r="6" fill="var(--pri)" stroke="var(--card)" stroke-width="2.5"/><text x="${cx}" y="${cy-12}" text-anchor="middle" font-size="12" font-weight="800" fill="var(--ink)">${q.pct}%</text><text x="${cx}" y="${yb+20}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">${sj}</text><text x="${cx}" y="${yb+36}" text-anchor="middle" font-size="11" fill="var(--mute)">${q.correct}/${q.total} marks</text><text x="${cx}" y="${yb+51}" text-anchor="middle" font-size="11" fill="var(--mute)">${fmtDate(q.ts)}</text><circle cx="${cx}" cy="${cy}" r="14" fill="transparent"><title>${sj} · ${fmtDate(q.ts)}: ${q.correct}/${q.total} marks (${q.pct}%)</title></circle></g>`; }).join("");
+ return `<div class="scroll"><svg class="chart" style="min-width:${W}px" viewBox="0 0 ${W} ${H}" role="img" aria-label="Score trend over ${n} mock tests, with subject and marks for each test">${grid}${line}${pts}</svg></div>`; }
+function trendCard(h){
+ if (!h.length) return `<div class="card" style="margin-bottom:16px"><h2>Score trend</h2><div class="empty">Take a mock test to see your score trend.</div></div>`;
+ const it = trendN ? h.slice(-trendN) : h, sc = it.map(q=>q.pct), tab = (l,v) => `<button class="btn sm ${trendN===v?"":"ghost"}" data-a="trange" data-n="${v}" aria-pressed="${trendN===v}">${l}</button>`;
+ return `<div class="card" style="margin-bottom:16px"><div class="tr-head"><h2>Score trend <small>${it.length} ${it.length===1?"test":"tests"}</small></h2>${h.length>5?`<div class="acts" style="gap:6px">${tab("Last 5",5)}${tab("Last 10",10)}${tab("All",0)}</div>`:""}</div>
+ <div class="tr-chips"><div style="--c:${COL[stOf(sc[sc.length-1])]}"><small>Latest</small><b>${sc[sc.length-1]}%</b></div><div style="--c:var(--strong)"><small>Best</small><b>${Math.max(...sc)}%</b></div><div style="--c:var(--teal)"><small>Average</small><b>${avg(sc)}%</b></div></div>
+ ${trendSvg(it)}</div>`; }
+function pDash(){
+ const p = D.profile, h = D.hist, m = analyze(mastery()), rd = readiness(), st = streak(), plan = learningPath(cur()).slice(0,3);
+ const wk = D.log.filter(l => l.ts > Date.now()-7*864e5).length, GOAL = 5, wpct = Math.round(Math.min(wk,GOAL)/GOAL*100);
+ const first = esc(p.name.trim().split(/\s+/)[0]), today = new Date().toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+ const focus = m.filter(x => x.status!=="Strong").slice(0,4);
+ const msg = !h.length ? "Take your first mock test to unlock personalised insights and a study plan." : (m[0] && m[0].status!=="Strong") ? `Today’s focus is <b>${m[0].topic}</b> (${m[0].score}%). ${plan.length} steps are ready in your plan.` : "All your tested topics are strong. Try an Advanced challenge today.";
+ const rdCard = rd
+  ? `${ring(rd.score,"var(--pri)",rd.score,"out of 100","Readiness score "+rd.score)}<div class="rtier" style="color:var(--pri)">${tierOf(rd.score)}</div>${bars([{topic:"Accuracy",score:rd.acc,status:stOf(rd.acc)},{topic:"Coverage",score:rd.cov,status:stOf(rd.cov)},{topic:"Practice",score:rd.prac,status:stOf(rd.prac)}])}<p class="meta" style="margin-top:10px;font-size:12.5px">60% accuracy, 25% topic coverage, 15% lessons completed.</p>`
+  : `${ring(0,"var(--pri)","–","not scored yet","Readiness score not available")}<p class="meta" style="text-align:center;margin-top:10px">Take a mock test to unlock your readiness score.</p>`;
+ const B = [["First step","Take a mock test",h.length>=1],["Consistent","Take 3 tests",h.length>=3],["High scorer","Score 80%+ in a test",!!h.length && Math.max(...h.map(x=>x.pct))>=80],["Learner","Complete 5 lessons",D.done.length>=5],["On a roll","3-day study streak",st>=3],["All-rounder","Cover half of all topics",!!rd && rd.cov>=50]];
+ return `<div class="pf-hero dhero"><div style="flex:1;min-width:240px"><h2>${greet()}, ${first}</h2><div class="sub2">${today}${acad(p)?" · "+esc(acad(p)):""}</div><p class="dmsg">${msg}</p></div><div class="acts"><button class="btn" data-a="nav" data-p="test">Take a mock test</button><button class="btn ghost" data-a="nav" data-p="path">Open learning path</button></div></div>`
+ + (h.length ? "" : `<div class="banner"><div><h2>Start with a mock test</h2><p>Your dashboard fills up with scores, weak topics and AI recommendations once you take a test.</p></div><div class="acts"><button class="btn" data-a="nav" data-p="test">Take a mock test</button><button class="btn ghost" data-a="demo">Load sample progress</button></div></div>`)
+ + `<div class="grid g3"><div class="card acc" style="--c:var(--pri)"><h2>Learning readiness</h2>${rdCard}</div>
+  <div class="card acc" style="--c:var(--teal)"><h2>Skill radar <small>accuracy by subject</small></h2>${radar()}</div>
+  <div class="card acc" style="--c:var(--sun)"><h2>Weekly goal</h2>${ring(wpct,"var(--teal)",wk+"/"+GOAL,"activities this week","Weekly goal "+wk+" of "+GOAL)}<div class="mini"><div><b>${st}</b><small>Day streak</small></div><div><b>${(D.minutes/60).toFixed(1)}h</b><small>Study time</small></div></div><p class="meta" style="margin-top:10px;font-size:12.5px">Complete lessons and mock tests to hit ${GOAL} activities each week.</p></div></div>`
+ + dkpis()
+ + `${trendCard(h)}
+  <div class="grid g2e"><div class="card"><h2>Today’s plan <small>${plan.reduce((a,c)=>a+c.duration,0)} min</small></h2>${plan.length?plan.map((c,i)=>`<div class="step"><span class="sn">${i+1}</span><div class="sb"><b>${c.title}</b><div class="meta">${c.topic} · ${ICON[c.type]} · ${c.duration} min</div></div><button class="btn sm" data-a="done" data-id="${c.id}">Done</button></div>`).join(""):`<div class="empty">Take a mock test or pick interests in your profile to build your plan.</div>`}<button class="btn ghost sm" style="margin-top:12px" data-a="nav" data-p="path">View full learning path</button></div>
+  <div class="card"><h2>Priority focus areas <small>target 75%</small></h2>${focus.length?`<div class="scroll"><table><thead><tr><th>Topic</th><th>Score</th><th>To target</th></tr></thead><tbody>${focus.map(x=>`<tr><td><b>${x.topic}</b><div class="meta">${subjOf(x.topic)}</div></td><td>${x.score}%</td><td class="gap">+${75-x.score} pts</td></tr>`).join("")}</tbody></table></div>`:`<div class="empty">${m.length?"Every tested topic is at or above target. Great work.":"Focus areas appear after your first test."}</div>`}</div></div>
+  <div class="grid g2e"><div class="card"><h2>Study activity <small>last 13 weeks</small></h2>${heatmap()}</div>
+  <div class="card"><h2>Achievements <small>${B.filter(b=>b[2]).length}/${B.length} unlocked</small></h2><div class="bgs">${B.map(b=>`<div class="bdg ${b[2]?"on":""}"><span>${b[2]?"★":"•"}</span><b>${b[0]}</b><small>${b[1]}</small></div>`).join("")}</div></div></div>
+  <div class="card"><h2>Recent activity</h2>${D.log.length?D.log.slice(-5).reverse().map(l=>`<div class="rev"><b>${fmtDate(l.ts)}</b> &nbsp; ${esc(l.txt)}</div>`).join(""):`<div class="empty">Your activity will appear here.</div>`}</div>`;
+}
+function pTest(){
+ if (RV!==null) return pReview();
+ if (!T) return pHome();
+ if (T.res) return pResult();
+ const q = T.qs[T.i], left = T.ans.filter(a=>a===null).length;
+ return `<div class="card"><div class="qhead"><div><b>Question ${T.i+1} of ${T.qs.length}</b> <span class="bd" style="margin-left:6px">${q.topic}</span></div><div class="timer" id="timer">--:--</div></div>
+ <div class="track"><i style="width:${(T.i+1)/T.qs.length*100}%"></i></div>${T.note?`<p class="meta" style="margin-top:8px">${esc(T.note)}</p>`:""}
+ <p class="q">${esc(q.q)}</p>${q.o.map((o,i)=>`<button class="opt" data-a="pick" data-i="${i}" aria-pressed="${T.ans[T.i]===i}"><i>${"ABCD"[i]}</i>${esc(o)}</button>`).join("")}
+ <div class="pal">${T.qs.map((_,i)=>`<button data-a="go" data-i="${i}" class="${i===T.i?"cur":T.ans[i]!==null?"ans":""}" aria-label="Question ${i+1}">${i+1}</button>`).join("")}</div>
+ <div class="nbar"><div class="acts"><button class="btn ghost" data-a="prev" ${T.i===0?"disabled":""}>Previous</button><button class="btn ghost" data-a="next" ${T.i===T.qs.length-1?"disabled":""}>Next</button></div><button class="btn" data-a="submit">Submit test${left?` (${left} unanswered)`:""}</button></div></div>`;
+}
+function pResult(){
+ const r = T.res, c = r.pct>=75?"var(--strong)":r.pct>=50?"var(--avg)":"var(--weak)";
+ const per = Object.entries(r.per).map(([t,[a,n]]) => { const s = Math.round(a/n*100); return {topic:t,score:s,status:s<50?"Weak":s<75?"Average":"Strong"}; }).sort((a,b)=>a.score-b.score);
+ return `<div class="grid g2e"><div class="card" style="text-align:center"><div class="meta">Your score</div><div class="big" style="--c:${c}">${r.pct}%</div><p style="margin-top:6px"><b>${r.correct}</b> of ${T.qs.length} correct, in ${Math.floor(r.secs/60)}m ${r.secs%60}s</p><p class="meta" style="margin-top:8px">${aiHint()}${T.lessonDone?" Practice lesson marked complete.":T.lesson?" You need 60% or more to complete the lesson.":""}</p><div class="acts" style="justify-content:center;margin-top:14px"><button class="btn" data-a="startai">Start AI next test</button><button class="btn ghost" data-a="nav" data-p="recs">AI recommendations</button><button class="btn ghost" data-a="retake">Take another test</button></div></div>
+ <div class="card"><h2>Topic analysis</h2>${bars(per)}</div></div>
+ ${reviewCard(T.rev||[],"Answer review")}`;
+}
+let rtab = "you", chat = [];
+const hm = t => String(Math.floor(t/60)%24).padStart(2,"0")+":"+String(t%60).padStart(2,"0");
+const prefs = () => ({mins:60, start:"18:00", ...(D.prefs||{})});
+const CATALOG = [
+ {n:"Python Foundations",lv:1,w:4,t:["Python Basics","Logical Reasoning"]},
+ {n:"Data Structures & Problem Solving",lv:2,w:6,t:["Data Structures","Python Basics","Logical Reasoning"]},
+ {n:"Web Development Starter",lv:1,w:5,t:["Web Development"]},
+ {n:"Machine Learning Essentials",lv:2,w:6,t:["Machine Learning Intro","Probability","Python Basics"]},
+ {n:"Applied Maths for AI",lv:3,w:5,t:["Algebra","Probability","Trigonometry"]},
+ {n:"Geometry & Trigonometry Mastery",lv:2,w:4,t:["Geometry","Trigonometry","Algebra"]},
+ {n:"Personal Finance & Investing",lv:1,w:4,t:["Finance Basics","Investing & Markets"]},
+ {n:"Communication & Writing Skills",lv:1,w:4,t:["Grammar","Vocabulary","Essay Writing","Comprehension"]},
+ {n:"Aptitude & Reasoning Booster",lv:2,w:3,t:["Logical Reasoning","Probability"]},
+ {n:"Science Core: Physics & Chemistry",lv:2,w:5,t:["Newton’s Laws","Electricity","Chemical Reactions"]},
+ {n:"Biology & Cell Science",lv:1,w:3,t:["Cell Biology"]}];
+const EXPL = {"Algebra":"Algebra uses letters like x for unknown numbers. To solve an equation, do the same thing to both sides until x is alone. Example: 2x + 6 = 14 → 2x = 8 → x = 4.",
+"Geometry":"Geometry is about shapes. Key facts: triangle angles add up to 180°, circle area = πr², and in a right triangle a² + b² = c².",
+"Trigonometry":"Trigonometry links angles and sides of right triangles: sin = opposite/hypotenuse, cos = adjacent/hypotenuse, tan = opposite/adjacent. Also sin²θ + cos²θ = 1.",
+"Probability":"Probability = favourable outcomes ÷ total outcomes. A coin gives 1/2 for heads and a die gives 1/6 for any one number.",
+"Newton’s Laws":"1st law: things keep their motion unless a force acts (inertia). 2nd law: F = ma. 3rd law: every action has an equal and opposite reaction.",
+"Electricity":"Voltage pushes current through a resistance. Ohm’s law: V = IR. Resistance is measured in ohms and current in amperes.",
+"Chemical Reactions":"Reactants (left side) change into products (right side). Balance the equation so every element has the same count on both sides.",
+"Cell Biology":"The cell is the basic unit of life. The nucleus holds DNA, mitochondria make energy, and mitosis makes two identical cells.",
+"Python Basics":"Python is a beginner-friendly language. Use variables to store values, loops to repeat, def to make functions and print() to show output.",
+"Data Structures":"Data structures organise data. A stack is last-in-first-out, a queue is first-in-first-out, and binary search finds items in O(log n) time.",
+"Machine Learning Intro":"Machine learning lets computers learn patterns from data. Supervised learning uses labelled data. Overfitting means memorising the training data instead of learning.",
+"Web Development":"HTML builds the structure of a page, CSS styles it and JavaScript makes it interactive.",
+"Grammar":"Grammar is the set of sentence rules: nouns name things, verbs show action, and the verb must agree with its subject (she likes, they like).",
+"Vocabulary":"Learn words with synonyms (same meaning), antonyms (opposite) and idioms (phrases with a non-literal meaning). Reading daily helps the most.",
+"Essay Writing":"An essay has an introduction with a thesis, body paragraphs that each start with a topic sentence, and a conclusion that sums up the points.",
+"Comprehension":"Read the passage, find the main idea and use clues to infer what is not said directly. Answer from the text, not from guesses.",
+"Finance Basics":"Simple interest = P × R × T ÷ 100. Inflation raises prices over time. Save regularly, for example with the 50/30/20 rule.",
+"Investing & Markets":"A share is part-ownership of a company. Higher returns usually mean higher risk, so diversify. A SIP invests a fixed amount regularly.",
+"Logical Reasoning":"Look for patterns: a series may add, multiply or follow a rule. For ordering questions, write the facts as A > B > C."};
+function practice(t, L, lesson){ let qs = shuffle(QS.filter(q => q.topic===t)); if (L) qs.sort((a,b) => Math.abs(a.d-L)-Math.abs(b.d-L)); qs = qs.slice(0,5); page = "test"; begin(qs, {scope:subjOf(t), label:"Practice · "+t+(L?" · "+LV[L]:""), mode:"practice", limit:qs.length*60, lesson}); }
+function plan3(){
+ const p = prefs(), c = cur(), seen = new Set(), steps = [];
+ [...learningPath(c), ...recommend(c,12)].forEach(s => { if (!seen.has(s.id)){ seen.add(s.id); steps.push(s); } });
+ const wk = analyze(mastery())[0], prac = p.mins>=45 && wk && wk.status!=="Strong" ? 10 : 0, budget = p.mins-prac, days = [];
+ const [h0,m0] = p.start.split(":"), t0 = (+h0||18)*60 + (+m0||0);
+ for (let d=0; d<3 && steps.length; d++){ let used = 0; const items = [];
+  while (steps.length && (used+steps[0].duration<=budget || !items.length)){ const s = steps.shift(); items.push({s, at:t0+used}); used += s.duration; }
+  days.push({items, used, t0, prac: prac ? wk.topic : null}); }
+ return days;
+}
+function courseRecs(){
+ const m = mastery(), lv = autoLevel(), my = new Set(D.profile.interests.flatMap(i => ALL_INTERESTS[i]||[]));
+ return CATALOG.map(c => { const need = avg(c.t.map(t => m[t]===undefined ? 50 : 100-m[t]))/100, ov = c.t.filter(t => my.has(t)), fit = 1-Math.abs(c.lv-lv)/2;
+  const why = [ov.length ? `it matches your interests (${ov.join(", ")})` : null, need>.5 ? "it covers topics you need to improve" : null, c.lv===lv ? `it fits your ${LV[lv]} level` : null].filter(Boolean);
+  return {...c, score:.4*ov.length/c.t.length + .35*need + .25*fit, why, start:[...c.t].sort((a,b) => (m[a]??50)-(m[b]??50))[0]}; }).sort((a,b) => b.score-a.score).slice(0,5);
+}
+function tips(){
+ const h = D.hist; if (!h.length) return [["Take your first mock test. Improvement tips appear once you have results.","var(--pri)"]];
+ const out = [], l = h[h.length-1], per = l.secs/l.total, rv = h.flatMap(x => x.rev||[]), wk = analyze(mastery())[0];
+ const by = d => { const x = rv.filter(r => r.d===d); return x.length>=3 ? Math.round(x.filter(r => r.u===r.a).length/x.length*100) : null; };
+ const un = (l.rev||[]).filter(r => r.u===null).length, wr = {}; rv.forEach(r => { if (r.u!==r.a) wr[r.t] = (wr[r.t]||0)+1; });
+ const rep = Object.entries(wr).sort((a,b) => b[1]-a[1])[0];
+ if (wk && wk.status==="Weak") out.push([`Revise <b>${esc(wk.topic)}</b> (${wk.score}%) with its Beginner notes before your next test.`,"var(--weak)"]);
+ if (rep && rep[1]>=2) out.push([`You keep missing <b>${esc(rep[0])}</b> (${rep[1]} wrong answers). Read the explanations in your test review, then practise it.`,"var(--weak)"]);
+ if (un) out.push([`You left <b>${un}</b> question${un>1?"s":""} unanswered last time. Answer every question, even if you have to guess.`,"var(--avg)"]);
+ if (per<20 && l.pct<60) out.push(["You answer very fast but accuracy is low. Take 20–30 seconds to read each option.","var(--avg)"]);
+ else if (per>50) out.push(["You use almost all the time on each question. Try the 30-second timer to build speed.","var(--avg)"]);
+ if (by(1)!==null && by(1)<70) out.push([`Easy-question accuracy is ${by(1)}%. Strengthen the basics before attempting Hard tests.`,"var(--avg)"]);
+ else if (by(3)!==null && by(3)<40) out.push([`Hard-question accuracy is ${by(3)}%. Practise Medium questions first, then move up.`,"var(--pri)"]);
+ if (h.length>1){ const d = l.pct-h[h.length-2].pct; out.push([d>=0 ? `Your score improved by <b>${d} points</b> since the previous test. Keep the same routine.` : `Your score dropped by <b>${-d} points</b>. Review your mistakes and retake a short practice test.`, d>=0?"var(--strong)":"var(--avg)"]); }
+ return out.length ? out.slice(0,5) : [["No problem areas found. Try Hard-level tests to keep growing.","var(--strong)"]];
+}
+const slot = (tm, c) => `<div class="step"><span class="sn" style="flex:0 0 64px;width:64px;font-size:12.5px">${tm}</span><div class="sb"><b>${c.title}</b><div class="meta">${c.topic} · ${ICON[c.type]} · ${c.duration} min</div></div><button class="btn sm" data-a="done" data-id="${c.id}">Done</button></div>`;
+const insBox = a => a.map(([t,c]) => `<div class="ins" style="--c:${c}"><div>${t}</div></div>`).join("");
+function rYou(){
+ const recs = recommend(cur(),6), wk = analyze(mastery()).filter(x => x.status!=="Strong").slice(0,4);
+ const prac = wk.length ? wk.map(x => `<div class="step"><div class="sb"><b>${esc(x.topic)}</b><div class="meta">${x.score}% · ${x.status} · ${Math.min(5,QS.filter(q=>q.topic===x.topic).length)} questions</div></div><button class="btn sm" data-a="practice" data-t="${esc(x.topic)}">Practice quiz</button></div>`).join("") : `<div class="empty">Take a mock test to get practice quizzes for your weak topics.</div>`;
+ return `<div class="grid g2"><div><p class="meta" style="margin-bottom:12px">${D.hist.length?"Lessons picked from your weak topics, test scores and interests.":"Take a mock test for better recommendations. These picks use your profile only."}</p>${recs.length?recs.map(recCard).join(""):`<div class="empty">You completed everything we could recommend.</div>`}</div>
+ <div><div class="card" style="margin-bottom:16px"><h2>Performance improvement tips</h2>${insBox(tips())}</div><div class="card"><h2>Practice recommendations</h2>${prac}</div></div></div>`;
+}
+function rPlan(){
+ const p = prefs(), days = plan3();
+ return `<div class="card" style="margin-bottom:16px"><h2>Smart study plan</h2><div class="grid g2e" style="margin:0"><div><label class="f" for="pmins">Time available per day</label><select id="pmins">${[30,45,60,90,120,180].map(v => `<option value="${v}" ${v===p.mins?"selected":""}>${v} minutes</option>`).join("")}</select></div><div><label class="f" for="pstart">Start time</label><input id="pstart" type="time" value="${p.start}"></div></div><p class="meta" style="margin-top:10px">Weakest topics come first. Each day ends with a 10-minute practice quiz (when you have 45+ minutes).</p></div>`
+ + (days.length ? days.map((d,i) => `<div class="card" style="margin-bottom:16px"><h2>${["Today","Tomorrow","Day 3"][i]} <small>${d.used+(d.prac?10:0)} min</small></h2>${d.items.map(x => slot(hm(x.at),x.s)).join("")}${d.prac?`<div class="step"><span class="sn" style="flex:0 0 64px;width:64px;font-size:12.5px">${hm(d.t0+d.used)}</span><div class="sb"><b>Practice quiz: ${esc(d.prac)}</b><div class="meta">Quiz · 10 min</div></div><button class="btn sm" data-a="practice" data-t="${esc(d.prac)}">Start</button></div>`:""}</div>`).join("") : `<div class="empty">Take a mock test or choose interests in your profile to build a timetable.</div>`);
+}
+function rCourses(){
+ const cs = courseRecs();
+ return `<p class="meta" style="margin-bottom:12px">Course bundles matched to your level (${LV[autoLevel()]}), interests and weak topics.</p>` + cs.map(c => `<article class="item" style="--c:var(--pri)"><h3>${esc(c.n)}</h3><span class="score" title="Match">${Math.round(c.score*100)}%</span><div class="badges"><span class="bd t">${LV[c.lv]}</span><span class="bd">${c.w} weeks</span>${c.t.map(t=>`<span class="bd">${esc(t)}</span>`).join("")}</div><p class="why">${c.why.length?"Recommended because "+c.why.join(", ")+".":"A good next step to broaden your skills."}</p><button class="btn sm" data-a="practice" data-t="${esc(c.start)}">Start with ${esc(c.start)}</button></article>`).join("");
+}
+const stem = x => x.replace(/s$/,"");
+function answer(q){
+ const L = q.toLowerCase(), w = tok(L).filter(x => x.length>2).map(stem);
+ if (/plan|timetable|schedule/.test(L)){ const d = plan3()[0]; return d ? `Today’s plan: ${d.items.map(x => esc(x.s.title)).join("; ")}. Open the Study plan tab for the full timetable.` : "Take a mock test first and I will build your timetable."; }
+ if (/weak|improve|tip|mistake/.test(L)){ const m = analyze(mastery()).filter(x => x.status!=="Strong").slice(0,3); return m.length ? `Focus on ${m.map(x => `<b>${esc(x.topic)}</b> (${x.score}%)`).join(", ")}. ${tips()[0][0]}` : "Take a mock test first and I will find your weak topics."; }
+ let best = null, bs = 0;
+ Object.keys(TOPICS).forEach(t => { const nm = new Set(tok(t).map(stem)), kw = new Set(tok(TOPICS[t][1]).map(stem)); let s = 0; w.forEach(x => { if (nm.has(x)) s += 3; else if (kw.has(x)) s += 1; }); if (s>bs){ bs = s; best = t; } });
+ if (!best) return `I can explain these topics in simple words: ${Object.keys(TOPICS).map(esc).join(", ")}. You can also ask about your <b>weak topics</b>, or <b>study plan</b>.`;
+ const ex = QS.filter(x => x.topic===best).sort((a,b) => w.filter(z => tok(b.q+" "+b.e).map(stem).includes(z)).length - w.filter(z => tok(a.q+" "+a.e).map(stem).includes(z)).length)[0];
+ return `<b>${esc(best)}</b>: ${esc(EXPL[best])}<br><br><b>Example:</b> ${esc(ex.q)}<br>Answer: <b>${esc(ex.o[ex.a])}</b>. ${esc(ex.e)}<br><button class="btn sm" style="margin-top:8px" data-a="practice" data-t="${esc(best)}">Practice ${esc(best)}</button>`;
+}
+function sendChat(q){ if (!q) return; chat.push({r:"u",h:esc(q)},{r:"a",h:answer(q)}); render(); const i = $("chatq"), bx = $("chatbox"); if (bx) bx.scrollTop = bx.scrollHeight; if (i) i.focus(); }
+function rAsk(){
+ const sg = ["Explain probability","What is a stack?","Newton’s second law","What are my weak topics?","Make my study plan"];
+ const fn = esc(D.profile.name.split(" ")[0]);
+ return `<div class="card chatcard"><div class="chead"><div class="aiav">${SPARK}</div><div class="aiti"><b>AI study assistant</b><small><i></i>Online · simple explanations</small></div></div>
+ <div id="chatbox" class="cbody">${chat.length ? chat.map(m => `<div class="mrow ${m.r}">${m.r==="a"?`<div class="mav">${SPARK}</div>`:""}<div class="mcol"><div class="bub ${m.r}">${m.h}</div></div></div>`).join("") : `<div class="mrow a"><div class="mav">${SPARK}</div><div class="mcol"><div class="bub a">Hi ${fn}! Ask me about any topic in simple words, or ask about your weak topics and study plan.</div></div></div>`}</div>
+ <div class="chips">${sg.map(x => `<button data-a="askchip" data-q="${esc(x)}">${esc(x)}</button>`).join("")}</div>
+ <div class="supin" style="padding:12px 0 0;border:0"><div class="comp"><input id="chatq" maxlength="200" placeholder="Type your question…" aria-label="Your question"><button class="send" data-a="ask" aria-label="Ask"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
+ <p class="aifoot">Runs inside the app using your lesson notes and question bank. Covers ${Object.keys(TOPICS).length} topics.</p></div>`;
+}
+function pRecs(){
+ const TB = [["you","For you"],["plan","Study plan"],["courses","Courses"],["ask","Study assistant"]];
+ return `<div class="acts" style="margin-bottom:16px">${TB.map(([k,l]) => `<button class="btn sm ${rtab===k?"":"ghost"}" data-a="rtab" data-k="${k}">${l}</button>`).join("")}</div>` + ({you:rYou, plan:rPlan, courses:rCourses, ask:rAsk})[rtab]();
+}
+document.addEventListener("keydown", e => { if (e.key==="Enter" && e.target.id==="chatq"){ e.preventDefault(); sendChat(e.target.value.trim()); } });
+function prefChange(id){ const v = $(id).value; D.prefs = prefs(); D.prefs[id==="pmins"?"mins":"start"] = id==="pmins" ? +v : v; save(); render(); }
+let ptab = "road", psub = "Math", ptopic = null, LES = null, CERT = null, pmsg = "";
+const PROJ = {
+ Math:["Make a one-page formula sheet for {topic} with one solved example for each formula.","Create 10 original {topic} problems with full step-by-step solutions.","Find a real-life situation (budget, travel, games) that uses {topic}. Model it and explain your solution in a short write-up."],
+ Science:["Draw a labelled diagram or mind map of {topic} and explain it in 5 sentences.","Do a simple home experiment or observation related to {topic} and record what you see.","Prepare a 5-slide presentation on a real-world use of {topic}."],
+ Programming:["Write a small program that demonstrates {topic}, with comments.","Build a mini tool (calculator, quiz or to-do list) that uses {topic}.","Build a project of about 100 lines that solves a real problem using {topic}, and write a short README."],
+ English:["Write a 100-word piece that uses 10 key ideas from {topic} and underline them.","Write a 250-word passage focused on {topic} and edit it with a checklist.","Write a 500-word article on a topic you like and ask a friend to review it for {topic}."],
+ Finance:["Make a one-month budget for yourself using ideas from {topic}.","Compare two saving or investment options in a table of 5-year returns ({topic}).","Create a 1-year money plan with goals, risks and a diversified split ({topic})."],
+ Aptitude:["Create 5 pattern puzzles on {topic} and solve them.","Make a 10-question {topic} quiz with explanations for a friend.","Design a timed 15-question {topic} test and analyse your own results."]};
+const topicsOf = sj => Object.keys(TOPICS).filter(t => subjOf(t)===sj);
+const lessonsOf = (t,L) => content.filter(c => c.topic===t && c.difficulty===L).sort((a,b) => TORDER[a.type]-TORDER[b.type]);
+const isDone = id => D.done.includes(id);
+const lvDone = (t,L) => lessonsOf(t,L).every(c => isDone(c.id));
+const compMax = t => { let L = 1; while (L<3 && lvDone(t,L)) L++; return L; };
+const unlockedMax = t => { const v = mastery()[t]; return Math.max(compMax(t), v===undefined ? 1 : v>=85 ? 3 : v>=65 ? 2 : 1); };
+const courseStat = sj => { const a = content.filter(c => c.subject===sj), d = a.filter(c => isDone(c.id)).length; return {d, n:a.length, pct:Math.round(d/a.length*100)}; };
+const topicDone = t => content.filter(c => c.topic===t).every(c => isDone(c.id));
+const topicRank = t => topicDone(t) ? 200 : (mastery()[t] ?? 50);
+const nextLesson = t => { const um = unlockedMax(t); return content.filter(c => c.topic===t && c.difficulty<=um && !isDone(c.id)).sort((a,b) => a.difficulty-b.difficulty || TORDER[a.type]-TORDER[b.type])[0]; };
+const projText = (t,L) => PROJ[subjOf(t)][L-1].replace("{topic}", t);
+function doneLesson(id){ if (isDone(id)) return; const c = content.find(x => x.id===id); D.done.push(id); D.minutes += c.duration; D.log.push({ts:Date.now(), txt:`Completed: ${c.title}`}); save(); }
+function adaptNotes(){
+ const m = mastery(), out = [];
+ analyze(m).filter(x => x.status==="Weak").slice(0,2).forEach(x => out.push(`<b>${esc(x.topic)}</b> moved to the top of ${subjOf(x.topic)} because your score is ${x.score}%. Start from Beginner.`));
+ Object.entries(m).filter(([t,v]) => v>=65 && unlockedMax(t)>compMax(t)).slice(0,3).forEach(([t,v]) => out.push(`<b>${esc(t)}</b>: ${v>=85?"Advanced":"Intermediate"} level unlocked by your test score of ${v}%.`));
+ return out;
+}
+function daily(){
+ const k = dayKey(Date.now());
+ if (!D.daily || D.daily.day!==k){ const items = [], m = mastery();
+  for (const t of Object.keys(TOPICS).sort((a,b) => (m[a]??50)-(m[b]??50))){ const c = nextLesson(t); if (c) items.push({k:"lesson", id:c.id}); if (items.length>=3) break; }
+  items.push({k:"test"}); const w = analyze(m)[0]; if (w) items.push({k:"practice", t:w.topic});
+  D.daily = {day:k, items}; save(); }
+ return D.daily;
+}
+function topicCard(t){
+ const um = unlockedMax(t), cm = compMax(t), tl = content.filter(c => c.topic===t), d = tl.filter(c => isDone(c.id)).length, pct = Math.round(d/tl.length*100), open = ptopic===t, v = mastery()[t], nx = nextLesson(t);
+ const head = `<div class="qhead" style="margin:0 0 8px"><div><b style="font-size:16px">${esc(t)}</b> ${v===undefined?"":`<span class="bd t" style="--c:${COL[stOf(v)]}">${v}%</span>`} <span class="bd">Unlocked up to ${LV[um]}</span></div><div class="acts">${nx?`<button class="btn sm" data-a="open" data-id="${nx.id}">${d?"Continue":"Start"}</button>`:""}<button class="btn sm ghost" data-a="ptopic" data-t="${esc(t)}">${open?"Hide":"Details"}</button></div></div><div class="track" style="--c:${pct===100?"var(--strong)":"var(--pri)"}"><i style="width:${pct}%"></i></div><div class="meta" style="margin-top:4px">${d}/${tl.length} lessons · ${pct}%</div>`;
+ const body = open ? [1,2,3].map(L => {
+  const lock = L>um, ls = lessonsOf(t,L), ld = lvDone(t,L), pk = t+"|"+L, pj = D.proj[pk];
+  const rows = ls.map(c => `<div class="step"><span class="sn" style="${isDone(c.id)?"background:var(--strong);color:#fff":""}">${isDone(c.id)?"✓":TORDER[c.type]+1}</span><div class="sb"><b>${c.title}</b><div class="meta">${ICON[c.type]} · ${c.duration} min</div></div><button class="btn sm ghost" data-a="lbm" data-id="${c.id}">${D.bm.includes(c.id)?"Saved":"Save"}</button><button class="btn sm" data-a="open" data-id="${c.id}">${isDone(c.id)?"Review":"Open"}</button></div>`).join("");
+  const proj = `<div class="pj" style="background:var(--chip);border-left:4px solid var(--teal);border-radius:12px;padding:10px 12px;margin-top:8px"><b>Project: ${esc(projText(t,L))}</b>${pj ? `<div class="meta" style="margin-top:4px">Done · ${esc(pj.note)}</div>` : ld ? `<div style="display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:8px"><input class="pjn" maxlength="140" placeholder="What did you build? (short note)" aria-label="Project note"><button class="btn sm" data-a="pjdone" data-k="${esc(pk)}">Mark done</button></div>` : `<div class="meta" style="margin-top:4px">Finish the 3 lessons to start this project.</div>`}</div>`;
+  return `<div style="border-top:1px solid var(--line);margin-top:12px;padding-top:12px"><b>Level ${L}: ${LV[L]}</b> ${ld?`<span class="bd t" style="--c:var(--strong)">Complete</span>`:""}${lock?`<span class="bd">Locked</span>`:L>cm?`<span class="bd">Unlocked by test score</span>`:""}${lock ? `<p class="meta" style="margin-top:6px">Finish all 3 lessons of Level ${L-1} to unlock this level.</p>` : rows+proj}</div>`; }).join("") : "";
+ return `<div class="card" style="margin-bottom:12px">${head}${body}</div>`;
+}
+function pRoad(){
+ const last = D.last ? content.find(c => c.id===D.last) : null, notes = adaptNotes();
+ const resume = last ? `<div class="banner"><div><h2>Continue where you left off</h2><p>${esc(last.title)}</p></div><div class="acts"><button class="btn" data-a="open" data-id="${last.id}">Resume</button></div></div>` : "";
+ const ai = `<div class="card acc" style="--c:var(--teal);margin-bottom:16px"><h2>AI adaptive path</h2>${notes.length ? notes.map(n => `<div class="ins" style="--c:var(--teal)"><div>${n}</div></div>`).join("") : `<p class="meta">Take a mock test and this roadmap updates itself: weak topics move to the top and strong topics unlock higher levels.</p>`}</div>`;
+ const chips = SUBJ.map(sj => `<button class="btn sm ${psub===sj?"":"ghost"}" data-a="psub" data-s="${sj}">${sj} ${courseStat(sj).pct}%</button>`).join("");
+ return resume + ai + `<div class="acts" style="margin-bottom:14px">${chips}</div>` + topicsOf(psub).sort((a,b) => topicRank(a)-topicRank(b)).map(topicCard).join("");
+}
+function pToday(){
+ const d = daily(), k = dayKey(Date.now());
+ const items = d.items.map(it => { let ok, title, sub, btn;
+  if (it.k==="lesson"){ const c = content.find(x => x.id===it.id); ok = isDone(c.id); title = c.title; sub = `${c.topic} · ${ICON[c.type]} · ${c.duration} min`; btn = ok ? "" : `<button class="btn sm" data-a="open" data-id="${c.id}">Open</button>`; }
+  else if (it.k==="test"){ ok = D.hist.some(h => dayKey(h.ts)===k); title = "Take a mock test"; sub = "AI test or custom test"; btn = ok ? "" : `<button class="btn sm" data-a="nav" data-p="test">Start</button>`; }
+  else { ok = D.hist.some(h => dayKey(h.ts)===k && h.mode==="practice" && (h.label||"").includes(it.t)); title = "Practice quiz: "+it.t; sub = "Your weakest topic"; btn = ok ? "" : `<button class="btn sm" data-a="practice" data-t="${esc(it.t)}">Start</button>`; }
+  return {ok, html:`<div class="step"><span class="sn" style="${ok?"background:var(--strong);color:#fff":""}">${ok?"✓":"•"}</span><div class="sb"><b style="${ok?"text-decoration:line-through;opacity:.7":""}">${esc(title)}</b><div class="meta">${esc(sub)}</div></div>${btn}</div>`}; });
+ const n = items.filter(i => i.ok).length;
+ return `<div class="card"><h2>Today’s learning goals <small>${n}/${items.length} done</small></h2><div class="track" style="margin-bottom:8px"><i style="width:${n/items.length*100}%"></i></div>${items.map(i => i.html).join("")}${n===items.length?`<p style="margin-top:10px"><b>All goals done for today. Great work.</b></p>`:""}</div>`;
+}
+function pLProg(){
+ const rows = SUBJ.map(sj => { const st = courseStat(sj), pj = Object.keys(D.proj).filter(k => subjOf(k.split("|")[0])===sj).length, full = st.pct===100;
+  return `<div style="padding:12px 0;border-bottom:1px solid var(--line)"><div class="qhead" style="margin:0 0 6px"><b>${sj} course</b><span class="meta">${st.d}/${st.n} lessons · ${st.pct}% · projects ${pj}/${topicsOf(sj).length*3}</span></div><div class="track" style="--c:${full?"var(--strong)":"var(--pri)"}"><i style="width:${st.pct}%"></i></div><div style="margin-top:8px">${full ? `<button class="btn sm" data-a="cert" data-s="${sj}">${D.certs[sj]?"View":"Get"} certificate</button>` : `<span class="meta">Complete all ${st.n} lessons to earn the certificate.</span>`}</div></div>`; }).join("");
+ const n = D.done.length, pn = Object.keys(D.proj).length, nxt = [5,10,25,50].find(v => v>n);
+ const B = [["5 lessons","Complete 5 lessons",n>=5],["10 lessons","Complete 10 lessons",n>=10],["25 lessons","Complete 25 lessons",n>=25],["50 lessons","Complete 50 lessons",n>=50],["First project","Finish 1 project",pn>=1],["5 projects","Finish 5 projects",pn>=5],...SUBJ.map(sj => [sj+" course","Complete the full course",courseStat(sj).pct===100])];
+ return `<div class="card" style="margin-bottom:16px"><h2>Learning progress</h2>${rows}</div><div class="card"><h2>Milestones & achievements <small>${B.filter(b=>b[2]).length}/${B.length}</small></h2>${nxt?`<p class="meta" style="margin-bottom:10px">${nxt-n} more lesson${nxt-n>1?"s":""} to reach the ${nxt}-lesson milestone.</p>`:""}<div class="bgs">${B.map(b => `<div class="bdg ${b[2]?"on":""}"><span>${b[2]?"★":"•"}</span><b>${b[0]}</b><small>${b[1]}</small></div>`).join("")}</div></div>`;
+}
+function pSaved(){
+ const l = D.bm.map(id => content.find(c => c.id===id)).filter(Boolean);
+ return `<div class="card"><h2>Saved lessons</h2>${l.length ? l.map(c => `<div class="step"><div class="sb"><b>${c.title}</b><div class="meta">${c.topic} · ${ICON[c.type]} · ${c.duration} min${isDone(c.id)?" · Completed":""}</div></div><button class="btn sm" data-a="open" data-id="${c.id}">Open</button><button class="btn sm ghost" data-a="lbm" data-id="${c.id}">Remove</button></div>`).join("") : `<div class="empty">Tap Save on any lesson to keep it here and continue later.</div>`}</div>`;
+}
+function lessonView(){
+ const c = content.find(x => x.id===LES), t = c.topic, L = c.difficulty, done = isDone(c.id), bm = D.bm.includes(c.id);
+ const ex = QS.filter(q => q.topic===t).sort((a,b) => Math.abs(a.d-L)-Math.abs(b.d-L)).slice(0,2), nx = lessonsOf(t,L)[lessonsOf(t,L).findIndex(x => x.id===c.id)+1];
+ let body;
+ if (c.type==="video") body = `<h3 style="margin-bottom:8px">What this lecture covers</h3><ul>${EXPL[t].split(/(?<=[.!?])\s+/).map(p => `<li>${esc(p)}</li>`).join("")}</ul><p class="meta" style="margin:12px 0">LearnPath does not host videos. This link opens a YouTube search for this topic and level.</p><a class="btn" style="display:inline-block;text-decoration:none" href="https://www.youtube.com/results?search_query=${encodeURIComponent(t+" "+LV[L]+" lesson")}" target="_blank" rel="noopener noreferrer">Find video lectures on YouTube</a>`;
+ else if (c.type==="notes") body = `<h3 style="margin-bottom:8px">Notes</h3><p>${esc(EXPL[t])}</p><div class="facts" style="margin:10px 0">${TOPICS[t][1].split(" ").slice(0,6).map(w => `<span class="bd">${esc(w)}</span>`).join("")}</div><h3 style="margin:14px 0 8px">Worked examples</h3>${ex.map(q => `<div class="rev"><b>${esc(q.q)}</b><br>Answer: <b>${esc(q.o[q.a])}</b><br><span class="meta">${esc(q.e)}</span></div>`).join("")}`;
+ else body = `<h3 style="margin-bottom:8px">Practice questions</h3><p>A 5-question quiz chosen for the ${LV[L]} level of ${esc(t)}. Score 60% or more to complete this lesson.</p><button class="btn" style="margin-top:12px" data-a="pprac" data-id="${c.id}">Start practice quiz</button>`;
+ return `<div class="card"><div class="qhead"><div><span class="bd">${esc(t)}</span> <span class="bd">${LV[L]}</span> <span class="bd">${ICON[c.type]}</span></div>${done?`<span class="bd t" style="--c:var(--strong)">Completed</span>`:""}</div><h2>${c.title}</h2>${body}
+ <div class="acts" style="margin-top:18px"><button class="btn ghost" data-a="lclose">Back to roadmap</button><button class="btn ghost" data-a="lbm" data-id="${c.id}">${bm?"Saved":"Save for later"}</button>${c.type!=="practice"&&!done?`<button class="btn" data-a="ldone" data-id="${c.id}">Mark complete</button>`:""}${nx?`<button class="btn" data-a="open" data-id="${nx.id}">Next lesson</button>`:""}</div></div>`;
+}
+function certView(){
+ const sj = CERT, name = D.profile.name;
+ if (!D.certs[sj]){ let h = 5381; (name+sj+Date.now()).split("").forEach(ch => h = (h*33+ch.charCodeAt(0))>>>0); D.certs[sj] = {ts:Date.now(), id:"LP-"+h.toString(36).toUpperCase().padStart(7,"0")}; save(); }
+ const c = D.certs[sj];
+ return `<div class="acts" style="margin-bottom:14px"><button class="btn" data-a="print">Print / Save as PDF</button><button class="btn ghost" data-a="certclose">Back</button></div><div id="cert" class="card" style="text-align:center;border:3px double var(--pri);padding:40px 24px"><div class="meta" style="letter-spacing:.12em;text-transform:uppercase">LearnPath · Certificate of Completion</div><p style="margin-top:22px">This certifies that</p><h2 style="font-size:30px;margin:6px 0">${esc(name)}</h2><p>has successfully completed all ${courseStat(sj).n} lessons of the</p><h2 style="font-size:24px;color:var(--pri);margin:6px 0">${sj} course</h2><p class="meta">${topicsOf(sj).map(esc).join(" · ")}</p><p class="meta" style="margin-top:22px">Issued on ${new Date(c.ts).toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"})} · Certificate ID ${c.id}</p></div>`;
+}
+function pPath(){
+ D.bm = D.bm||[]; D.proj = D.proj||{}; D.certs = D.certs||{};
+ const mg = pmsg; pmsg = "";
+ if (CERT) return certView();
+ const msg = mg ? `<div class="ins" style="--c:var(--strong);margin-bottom:14px"><div>${esc(mg)}</div></div>` : "";
+ if (LES!==null) return msg + lessonView();
+ const TB = [["road","Roadmap"],["today","Today"],["prog","Progress & milestones"],["saved","Saved ("+D.bm.length+")"]];
+ return msg + `<div class="acts" style="margin-bottom:16px">${TB.map(([k,l]) => `<button class="btn sm ${ptab===k?"":"ghost"}" data-a="ptab" data-k="${k}">${l}</button>`).join("")}</div>` + ({road:pRoad, today:pToday, prog:pLProg, saved:pSaved})[ptab]();
+}
+let gtab = "over", ptr = "week", calM = 0;
+const SKILLS = {"Programming":["Python Basics","Data Structures","Web Development","Machine Learning Intro"],"Mathematics":["Algebra","Geometry","Trigonometry","Probability"],"Problem Solving":["Logical Reasoning","Data Structures","Probability"],"Communication":["Grammar","Vocabulary","Essay Writing","Comprehension"],"Science":["Newton’s Laws","Electricity","Chemical Reactions","Cell Biology"],"Finance":["Finance Basics","Investing & Markets"]};
+const GOALT = {lessons:{f:n=>`Complete ${n} lessons`, cur:()=>D.done.length}, score:{f:n=>`Achieve ${n}% in a mock test`, cur:()=>D.hist.length ? Math.max(...D.hist.map(h=>h.pct)) : 0}, tests:{f:n=>`Take ${n} mock tests`, cur:()=>D.hist.length}, hours:{f:n=>`Study for ${n} hours`, cur:()=>+(sessions().reduce((a,x)=>a+x.min,0)/60).toFixed(1)}, projects:{f:n=>`Finish ${n} projects`, cur:()=>Object.keys(D.proj||{}).length}};
+/* study sessions are rebuilt from the activity log (lessons) and test history (tests) */
+function sessions(){
+ const by = {}, out = []; content.forEach(c => by[c.title] = c);
+ D.log.forEach(l => { if (l.txt.startsWith("Completed: ")){ const c = by[l.txt.slice(11)]; if (c) out.push({ts:l.ts, min:c.duration, subj:c.subject, kind:"lesson"}); } });
+ D.hist.forEach(h => { const n = Object.values(h.per).reduce((a,v) => a+v[1],0)||1, mins = Math.max(1, Math.round(h.secs/60)), sj = {};
+  Object.entries(h.per).forEach(([t,v]) => sj[subjOf(t)] = (sj[subjOf(t)]||0)+v[1]);
+  Object.entries(sj).forEach(([k,c]) => out.push({ts:h.ts, min:mins*c/n, subj:k, kind:"test"})); });
+ return out;
+}
+function periodRows(){
+ const rows = [], mk = (l,t) => ({l, v:t.length ? avg(t.map(h => h.pct)) : null, n:t.length});
+ if (ptr==="week"){ const ws = ts => { const d = new Date(ts); d.setHours(0,0,0,0); d.setDate(d.getDate()-(d.getDay()+6)%7); return d.getTime(); }, c0 = ws(Date.now());
+  for (let i=7;i>=0;i--){ const d = new Date(c0); d.setDate(d.getDate()-7*i); rows.push(mk(d.toLocaleDateString("en-IN",{day:"numeric",month:"short"}), D.hist.filter(h => ws(h.ts)===d.getTime()))); } }
+ else for (let i=5;i>=0;i--){ const d = new Date(new Date().getFullYear(), new Date().getMonth()-i, 1);
+  rows.push(mk(d.toLocaleDateString("en-IN",{month:"short"}), D.hist.filter(h => { const x = new Date(h.ts); return x.getFullYear()===d.getFullYear() && x.getMonth()===d.getMonth(); }))); }
+ return rows;
+}
+function periodChart(rows){
+ const W=600,H=230,p=36,bw=(W-2*p)/rows.length,y=v => H-p-(v/100)*(H-2*p);
+ const g = [0,50,100].map(v => `<line x1="${p}" x2="${W-p}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${p-8}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="var(--mute)">${v}</text>`).join("");
+ const b = rows.map((r,i) => { const x = p+i*bw+bw*.2, w = bw*.6, c = x+w/2;
+  return (r.v===null ? `<text x="${c}" y="${y(0)-6}" text-anchor="middle" font-size="11" fill="var(--mute)">–</text>` : `<rect x="${x}" y="${y(r.v)}" width="${w}" height="${y(0)-y(r.v)}" rx="5" fill="var(--pri)"><title>${r.l}: ${r.v}% (${r.n} test${r.n>1?"s":""})</title></rect><text x="${c}" y="${y(r.v)-6}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">${r.v}</text>`) + `<text x="${c}" y="${H-12}" text-anchor="middle" font-size="11" fill="var(--mute)">${r.l}</text>`; }).join("");
+ return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Average test score by ${ptr}">${g}${b}</svg>`;
+}
+function calendarCard(){
+ const b = new Date(); b.setDate(1); b.setMonth(b.getMonth()+calM);
+ const y = b.getFullYear(), m = b.getMonth(), dim = new Date(y,m+1,0).getDate(), off = (new Date(y,m,1).getDay()+6)%7, mins = {};
+ sessions().forEach(x => { const k = dayKey(x.ts); mins[k] = (mins[k]||0)+x.min; });
+ let cells = "", tot = 0, days = 0;
+ for (let i=0;i<off;i++) cells += "<div></div>";
+ for (let d=1; d<=dim; d++){ const v = Math.round(mins[y+"-"+m+"-"+d]||0), op = v ? Math.min(1,.3+v/90) : 0; if (v){ tot += v; days++; }
+  cells += `<div title="${v} min studied" style="aspect-ratio:1;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;font-weight:700;background:${v?`rgba(15,181,163,${op})`:"var(--chip)"};color:${v&&op>.6?"#fff":"var(--ink)"}">${d}${v?`<small style="font-size:10px;font-weight:600">${v}m</small>`:""}</div>`; }
+ return `<div class="card"><div class="qhead"><h2 style="margin:0">Study consistency <small>${b.toLocaleDateString("en-IN",{month:"long",year:"numeric"})}</small></h2><div class="acts"><button class="btn sm ghost" data-a="calm" data-d="-1" aria-label="Previous month">Prev</button><button class="btn sm ghost" data-a="calm" data-d="1" ${calM>=0?"disabled":""} aria-label="Next month">Next</button></div></div>
+ <div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px"><small class="meta" style="grid-column:1/-1;display:none"></small>${["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(x => `<div class="meta" style="text-align:center;font-size:12px">${x}</div>`).join("")}${cells}</div>
+ <div class="mini"><div><b>${days}</b><small>Study days</small></div><div><b>${tot>=60?(tot/60).toFixed(1)+"h":tot+"m"}</b><small>Time this month</small></div></div><p class="meta" style="margin-top:10px">Darker days mean more study time. Current streak: <b>${streak()}</b> day${streak()===1?"":"s"}.</p></div>`;
+}
+function trackGoals(){ D.goals = D.goals||[]; return D.goals.map(g => { const c = GOALT[g.type].cur(); return {...g, c, ok:c>=g.target}; }); }
+function goalCard(){
+ const gl = trackGoals(); let ch = false; gl.forEach(g => { if (g.ok && !g.ach){ D.goals.find(x => x.id===g.id).ach = Date.now(); ch = true; } }); if (ch) save();
+ return `<div class="card"><h2>Goal tracker</h2><div class="grid g2e" style="margin:0"><div><label class="f" for="gtype">Goal</label><select id="gtype">${Object.entries(GOALT).map(([k,v]) => `<option value="${k}">${v.f("N").replace("N","…")}</option>`).join("")}</select></div><div><label class="f" for="gtarget">Target number</label><input id="gtarget" type="number" min="1" max="1000" value="30" inputmode="numeric"></div></div><button class="btn" style="margin:12px 0 4px" data-a="gadd">Add goal</button>
+ ${gl.length ? gl.map(g => `<div class="step"><div class="sb"><b>${GOALT[g.type].f(g.target)}</b> ${g.ok?`<span class="bd t" style="--c:var(--strong)">Achieved</span>`:""}<div class="track" style="margin:6px 0 2px;--c:${g.ok?"var(--strong)":"var(--pri)"}"><i style="width:${Math.min(100,g.c/g.target*100)}%"></i></div><div class="meta">${Math.min(g.c,g.target)} / ${g.target}${g.ach?" · reached on "+fmtDate(g.ach):""}</div></div><button class="btn sm ghost" data-a="gdel" data-id="${g.id}">Remove</button></div>`).join("") : `<div class="empty" style="margin-top:12px">Set a goal such as “Complete 30 lessons” or “Achieve 80% in a mock test”.</div>`}</div>`;
+}
+function timeCard(){
+ const by = {}, ss = sessions(); ss.forEach(x => by[x.subj] = (by[x.subj]||0)+x.min);
+ const rows = SUBJ.map(k => ({k, v:Math.round(by[k]||0)})), mx = Math.max(...rows.map(r => r.v),1), tot = rows.reduce((a,r) => a+r.v,0), top = [...rows].sort((a,b) => b.v-a.v)[0];
+ const les = Math.round(ss.filter(x => x.kind==="lesson").reduce((a,x) => a+x.min,0));
+ return `<div class="card"><h2>Study time by subject <small>${tot>=60?(tot/60).toFixed(1)+" hours":tot+" min"} in total</small></h2>${tot ? rows.map(r => `<div class="bar"><span>${r.k}</span><div class="track" style="--c:var(--teal)"><i style="width:${r.v/mx*100}%"></i></div><span class="v">${r.v}m</span></div>`).join("")+`<p class="meta">Most time: <b>${top.k}</b> (${Math.round(top.v/tot*100)}%). Lessons: ${les} min, tests: ${tot-les} min.</p>` : `<div class="empty">Complete lessons or take tests to see where your time goes.</div>`}</div>`;
+}
+function compareCard(){
+ const h = D.hist; if (h.length<2) return `<div class="card"><h2>Last test vs current test</h2><div class="empty">Take at least 2 mock tests to compare your marks.</div></div>`;
+ const a = h[h.length-2], b = h[h.length-1], d = b.pct-a.pct, ip = a.pct ? Math.round(d/a.pct*100) : null, c = d>=0 ? "var(--strong)" : "var(--weak)";
+ const rows = Object.keys(b.per).filter(t => a.per[t]).map(t => { const x = Math.round(a.per[t][0]/a.per[t][1]*100), y = Math.round(b.per[t][0]/b.per[t][1]*100); return `<tr><td>${esc(t)}</td><td>${x}%</td><td>${y}%</td><td style="font-weight:700;color:${y>=x?"var(--strong)":"var(--weak)"}">${y>x?"▲ +":y<x?"▼ ":""}${y-x}</td></tr>`; }).join("");
+ const box = (l,x) => `<div class="pf-tile"><small>${l} · ${fmtDate(x.ts)}</small><div style="font-size:22px">${x.pct}%</div><div class="meta">${x.correct}/${x.total} correct</div></div>`;
+ return `<div class="card"><h2>Last test vs current test</h2><div class="pf-tiles">${box("Last test",a)}${box("Current test",b)}</div><p style="margin:12px 0;font-size:17px"><b style="color:${c}">${d>=0?"+":""}${d} points${ip===null?"":` (${ip>=0?"+":""}${ip}% improvement)`}</b></p>${rows?`<div class="scroll"><table><thead><tr><th>Topic</th><th>Last</th><th>Current</th><th>Change</th></tr></thead><tbody>${rows}</tbody></table></div>`:`<p class="meta">The two tests have no common topics to compare.</p>`}</div>`;
+}
+function perfInsights(){
+ const h = D.hist, up = [], need = [], notes = [];
+ if (!h.length) return {up, need, notes:["Take a mock test to unlock AI performance insights."]};
+ const first = {}, last = {}, cnt = {};
+ h.forEach(x => Object.entries(x.per).forEach(([t,[c,n]]) => { const p = Math.round(c/n*100); if (first[t]===undefined) first[t] = p; last[t] = p; cnt[t] = (cnt[t]||0)+1; }));
+ Object.keys(last).forEach(t => { if (cnt[t]>1 && last[t]-first[t]>=15) up.push(`<b>${esc(t)}</b> improved from ${first[t]}% to ${last[t]}%.`); });
+ analyze(mastery()).filter(x => x.status!=="Strong").slice(0,4).forEach(x => need.push(`<b>${esc(x.topic)}</b> is at ${x.score}% overall${cnt[x.topic]>1 && last[x.topic]<first[x.topic]-9 ? " and is going down" : ""}. Practise it.`));
+ Object.keys(last).forEach(t => { if (cnt[t]>1 && first[t]-last[t]>=15 && !need.some(n => n.includes("<b>"+esc(t)+"</b>"))) need.push(`<b>${esc(t)}</b> dropped from ${first[t]}% to ${last[t]}%. Revise it.`); });
+ const wk = new Set(sessions().filter(x => Date.now()-x.ts<7*864e5).map(x => dayKey(x.ts))).size, sp = avg(h.map(x => x.secs/x.total));
+ notes.push(`You studied on <b>${wk}</b> of the last 7 days.${wk<4?" Aim for at least 4 days a week.":" Good consistency."}`, `Your average time per question is <b>${sp} seconds</b>.`);
+ if (h.length>1) notes.push(`Average score over your last ${Math.min(3,h.length)} tests: <b>${avg(h.slice(-3).map(x => x.pct))}%</b>.`);
+ return {up, need, notes};
+}
+function pbCard(){
+ const h = D.hist; if (!h.length) return `<div class="card"><h2>Personal best records</h2><div class="empty">Your records appear after your first mock test.</div></div>`;
+ const hi = [...h].sort((a,b) => b.correct-a.correct || b.pct-a.pct)[0], big = h.filter(x => x.total>=10), ac = [...(big.length?big:h)].sort((a,b) => b.pct-a.pct)[0], fs = h.filter(x => x.total>=5 && x.pct>=50).sort((a,b) => a.secs/a.total-b.secs/b.total)[0];
+ const tile = (l,v,sub) => `<div class="pf-tile"><small>${l}</small><div style="font-size:20px">${v}</div><div class="meta">${sub}</div></div>`;
+ return `<div class="card"><h2>Personal best records</h2><div class="pf-tiles">${tile("Highest score",`${hi.correct}/${hi.total}`,`${esc(hi.label||hi.scope)} · ${fmtDate(hi.ts)}`)}${tile("Best accuracy",ac.pct+"%",`${big.length?"Tests with 10+ questions":"Any test"} · ${fmtDate(ac.ts)}`)}${tile("Fastest completion",fs?Math.round(fs.secs/fs.total)+" sec/question":"–",fs?`${fs.total} questions in ${Math.floor(fs.secs/60)}m ${fs.secs%60}s · scored ≥50%`:"Needs a test with 5+ questions and 50%+")}${tile("Tests taken",h.length,"All time")}</div></div>`;
+}
+function skillCard(){
+ const rows = Object.entries(SKILLS).map(([k,ts]) => { const m = mastery(), v = Math.round(avg(ts.map(t => { const c = content.filter(x => x.topic===t); return .7*(m[t]??0) + .3*c.filter(x => isDone(x.id)).length/c.length*100; }))); return {k, v, lv:v<40?"Beginner":v<70?"Intermediate":"Advanced"}; });
+ return `<div class="card"><h2>Skill analysis</h2>${rows.map(r => `<div class="bar"><span>${r.k}</span><div class="track" style="--c:${COL[stOf(r.v)]}"><i style="width:${r.v}%"></i></div><span class="v">${r.v}%</span></div><div class="meta" style="margin:-6px 0 8px 0;font-size:12.5px">${r.lv} · ${SKILLS[r.k].join(", ")}</div>`).join("")}<p class="meta">Skill score = 70% test accuracy + 30% lessons completed in its topics.</p></div>`;
+}
+function badgeList(){
+ const n = D.done.length, h = D.hist, gl = trackGoals(), ga = gl.filter(g => g.ok).length, hrs = sessions().reduce((a,x) => a+x.min,0)/60;
+ return [["5 lessons","Complete 5 lessons",n>=5],["10 lessons","Complete 10 lessons",n>=10],["25 lessons","Complete 25 lessons",n>=25],["50 lessons","Complete 50 lessons",n>=50],["First test","Take a mock test",h.length>=1],["10 tests","Take 10 mock tests",h.length>=10],["High scorer","Score 80%+ in a test",h.some(x => x.pct>=80)],["Perfect score","Score 100% in a test",h.some(x => x.pct===100)],["7-day streak","Study 7 days in a row",streak()>=7],["5 hours","Study for 5 hours",hrs>=5],["Project maker","Finish 1 project",Object.keys(D.proj||{}).length>=1],["Goal setter","Set your first goal",gl.length>=1],["Goal achieved","Reach 1 goal",ga>=1],["Goal crusher","Reach 3 goals",ga>=3]];
+}
+function gOver(){
+ const ai = perfInsights(), list = (a,c) => a.map(t => `<div class="ins" style="--c:${c}"><div>${t}</div></div>`).join("");
+ return kpis() + `<div class="grid g2e" style="align-items:start">${compareCard()}${pbCard()}</div><div class="card"><h2>AI performance insights</h2><div class="grid g2e" style="margin:0"><div><h3 style="font-size:14px;margin-bottom:8px">Where you improved</h3>${ai.up.length?list(ai.up,"var(--strong)"):`<p class="meta">No big improvement yet. Keep practising and take more tests.</p>`}</div><div><h3 style="font-size:14px;margin-bottom:8px">Where you need practice</h3>${ai.need.length?list(ai.need,"var(--weak)"):`<p class="meta">No weak areas found right now.</p>`}</div></div><h3 style="font-size:14px;margin:14px 0 8px">Study habits</h3>${list(ai.notes,"var(--pri)")}<div class="acts" style="margin-top:6px"><button class="btn sm" data-a="nav" data-p="recs">See practice recommendations</button></div></div>`;
+}
+function gPerf(){
+ const rows = periodRows(), v = rows.filter(r => r.v!==null), t = v.length>1 ? `Average score moved from <b>${v[v.length-2].v}%</b> (${v[v.length-2].l}) to <b>${v[v.length-1].v}%</b> (${v[v.length-1].l}): ${v[v.length-1].v-v[v.length-2].v>=0?"+":""}${v[v.length-1].v-v[v.length-2].v} points.` : "Take tests in more than one period to see your improvement.";
+ return `<div class="card" style="margin-bottom:16px"><div class="tr-head"><h2>${ptr==="week"?"Weekly":"Monthly"} performance <small>average test score</small></h2><div class="acts"><button class="btn sm ${ptr==="week"?"":"ghost"}" data-a="ptr" data-v="week">Weekly</button><button class="btn sm ${ptr==="month"?"":"ghost"}" data-a="ptr" data-v="month">Monthly</button></div></div>${periodChart(rows)}<p class="meta" style="margin-top:8px">${t}</p></div>` + pProgBase();
+}
+const gStudy = () => `<div class="grid g2e" style="align-items:start">${calendarCard()}${timeCard()}</div>`;
+const gGoals = () => `<div class="grid g2e" style="align-items:start">${goalCard()}<div class="card"><h2>Achievements & milestones <small>${badgeList().filter(b=>b[2]).length}/${badgeList().length}</small></h2><div class="bgs">${badgeList().map(b => `<div class="bdg ${b[2]?"on":""}"><span>${b[2]?"★":"•"}</span><b>${b[0]}</b><small>${b[1]}</small></div>`).join("")}</div></div></div>`;
+const gSkills = () => skillCard();
+function pProg(){
+ const TB = [["over","Overview"],["perf","Performance"],["study","Study habits"],["goals","Goals & badges"],["skills","Skills"]];
+ return `<div class="qhead" style="margin-bottom:16px"><div class="acts">${TB.map(([k,l]) => `<button class="btn sm ${gtab===k?"":"ghost"}" data-a="gtab" data-k="${k}">${l}</button>`).join("")}</div><button class="btn" data-a="report">Download PDF report</button></div>` + ({over:gOver, perf:gPerf, study:gStudy, goals:gGoals, skills:gSkills})[gtab]();
+}
+/* ---- PDF report (plain-text PDF written by hand, no library) ---- */
+function makePDF(items){
+ const asc = t => String(t).replace(/[’‘]/g,"'").replace(/[“”]/g,'"').replace(/[–—−]/g,"-").replace(/×/g,"x").replace(/÷/g,"/").replace(/[▲▼]/g,"").replace(/[^\x20-\x7e]/g,"").replace(/[\\()]/g,"\\$&");
+ const pages = []; let cur = [], y = 800;
+ items.forEach(([txt,sz,bold]) => { const w = Math.floor(495/(sz*.54)), words = asc(txt).split(" "), ls = []; let l = "";
+  words.forEach(x => { if ((l+" "+x).trim().length>w){ ls.push(l); l = x; } else l = (l+" "+x).trim(); }); ls.push(l);
+  ls.forEach(t => { if (y-sz*1.5<50){ pages.push(cur); cur = []; y = 800; } cur.push(`BT /F${bold?2:1} ${sz} Tf 50 ${y.toFixed(1)} Td (${t}) Tj ET`); y -= sz*1.5; }); });
+ pages.push(cur);
+ const np = pages.length, objs = ["<</Type/Catalog/Pages 2 0 R>>", `<</Type/Pages/Kids[${pages.map((_,i) => (5+2*i)+" 0 R").join(" ")}]/Count ${np}>>`, "<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>", "<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold/Encoding/WinAnsiEncoding>>"];
+ pages.forEach((p,i) => { const c = p.join("\n"); objs.push(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</Font<</F1 3 0 R/F2 4 0 R>>>>/Contents ${6+2*i} 0 R>>`, `<</Length ${c.length}>>\nstream\n${c}\nendstream`); });
+ let out = "%PDF-1.4\n"; const off = [];
+ objs.forEach((o,i) => { off.push(out.length); out += `${i+1} 0 obj\n${o}\nendobj\n`; });
+ const xr = out.length; out += `xref\n0 ${objs.length+1}\n0000000000 65535 f \n` + off.map(o => String(o).padStart(10,"0")+" 00000 n \n").join("") + `trailer\n<</Size ${objs.length+1}/Root 1 0 R>>\nstartxref\n${xr}\n%%EOF`;
+ return out;
+}
+function reportLines(){
+ const h = D.hist, L = [], H = t => L.push(["",6,0],[t,14,1]), P = t => L.push([t,10,0]), tag = t => t.replace(/<[^>]+>/g,""), ai = perfInsights(), sc = h.map(x => x.pct), ss = sessions(), tot = ss.reduce((a,x) => a+x.min,0);
+ L.push(["LearnPath Progress Report",22,1],[`${D.profile.name} - generated on ${new Date().toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"})}`,10,0]);
+ H("Summary"); P(`Tests taken: ${h.length}   Average score: ${h.length?avg(sc)+"%":"-"}   Best score: ${h.length?Math.max(...sc)+"%":"-"}`); P(`Lessons completed: ${D.done.length}   Study time: ${(tot/60).toFixed(1)} hours   Current streak: ${streak()} days`);
+ if (h.length>1){ const a = h[h.length-2], b = h[h.length-1]; H("Last test vs current test"); P(`Last test: ${a.pct}% (${a.correct}/${a.total}).  Current test: ${b.pct}% (${b.correct}/${b.total}).  Change: ${b.pct-a.pct>=0?"+":""}${b.pct-a.pct} points${a.pct?` (${Math.round((b.pct-a.pct)/a.pct*100)}%)`:""}.`); }
+ if (h.length){ const hi = [...h].sort((a,b) => b.correct-a.correct||b.pct-a.pct)[0], fs = h.filter(x => x.total>=5 && x.pct>=50).sort((a,b) => a.secs/a.total-b.secs/b.total)[0]; H("Personal bests"); P(`Highest score: ${hi.correct}/${hi.total} (${hi.label||hi.scope}).  Best accuracy: ${Math.max(...h.filter(x => x.total>=10).map(x => x.pct).concat(h.length?[0]:[]))||Math.max(...sc)}%.  Fastest test: ${fs?Math.round(fs.secs/fs.total)+" sec per question":"not enough data"}.`); }
+ H("Weekly performance (average score)"); periodRowsFor("week").forEach(r => P(`Week of ${r.l}: ${r.v===null?"no test":r.v+"% ("+r.n+" test"+(r.n>1?"s":"")+")"}`));
+ H("Study time by subject"); const by = {}; ss.forEach(x => by[x.subj] = (by[x.subj]||0)+x.min); SUBJ.forEach(k => P(`${k}: ${Math.round(by[k]||0)} minutes`));
+ H("Topic mastery"); const m = analyze(mastery()); m.length ? m.forEach(x => P(`${x.topic}: ${x.score}% (${x.status})`)) : P("No tests taken yet.");
+ H("Skill analysis"); Object.entries(SKILLS).forEach(([k,ts]) => P(`${k}: ${Math.round(avg(ts.map(t => { const c = content.filter(x => x.topic===t); return .7*(mastery()[t]??0)+.3*c.filter(x => isDone(x.id)).length/c.length*100; })))}%`));
+ H("Goals"); const gl = trackGoals(); gl.length ? gl.forEach(g => P(`${GOALT[g.type].f(g.target)}: ${Math.min(g.c,g.target)}/${g.target}${g.ok?" - achieved":""}`)) : P("No goals set.");
+ H("AI performance insights"); [...ai.up.map(t => "Improved: "+t), ...ai.need.map(t => "Needs practice: "+t), ...ai.notes].forEach(t => P(tag(t)));
+ H("Achievements"); P(badgeList().filter(b => b[2]).map(b => b[0]).join(", ") || "None yet.");
+ return L;
+}
+function periodRowsFor(k){ const o = ptr; ptr = k; const r = periodRows(); ptr = o; return r; }
+function downloadReport(){
+ const str = makePDF(reportLines()), blob = new Blob([Uint8Array.from(str, c => c.charCodeAt(0))], {type:"application/pdf"}), u = URL.createObjectURL(blob), a = document.createElement("a");
+ a.href = u; a.download = "LearnPath_Progress_Report.pdf"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 3000);
+}
+function pProgBase(){
+ const m = analyze(mastery()), h = D.hist;
+ const subj = SUBJ.map(s => { let c=0,n=0; for (const [t,[a,b]] of Object.entries(D.stats)) if (subjOf(t)===s){ c+=a; n+=b; } const v = n?Math.round(c/n*100):0; return {topic:s+(n?"":" (not tested)"),score:v,status:v<50?"Weak":v<75?"Average":"Strong"}; });
+ const hrs = (D.minutes/60).toFixed(1);
+ return kpis() + `<div class="grid g4" style="margin-top:-4px">${kpi(hrs+" h","Study time","var(--pri)")}${kpi(Object.keys(mastery()).length+"/"+Object.keys(TOPICS).length,"Topics covered","var(--teal)")}${kpi(Math.round(D.done.length/content.length*100)+"%","Catalogue completed","var(--avg)")}${kpi(h.length>1?(h[h.length-1].pct-h[0].pct>=0?"+":"")+(h[h.length-1].pct-h[0].pct):"–","Change since first test","var(--strong)")}</div>
+ <div class="grid g2"><div class="card"><h2>Score trend</h2>${h.length?chart(h.slice(-10).map(x=>x.pct)):`<div class="empty">No tests yet.</div>`}</div><div class="card"><h2>Subject accuracy</h2>${bars(subj)}</div></div>
+ <div class="grid g2e"><div class="card"><h2>Topic mastery</h2>${m.length?bars(m):`<div class="empty">Take a test to see topic mastery.</div>`}</div>
+ <div class="card"><h2>Test history</h2>${h.length?`<div class="scroll"><table><thead><tr><th>Date</th><th>Subject</th><th>Score</th><th>Time</th><th>Review</th></tr></thead><tbody>${[...h].reverse().map(x=>`<tr><td>${fmtDate(x.ts)}</td><td>${esc(x.label||(x.scope==="All"?"All":x.scope))}</td><td><b>${x.correct}/${x.total}</b> (${x.pct}%)</td><td>${Math.round(x.secs/60)} min</td><td>${revBtn(x)}</td></tr>`).join("")}</tbody></table></div>`:`<div class="empty">No tests taken yet.</div>`}</div></div>`;
+}
+const acad = p => [p.inst, p.course, p.stream, p.year].filter(Boolean).join(", ");
+const opts = (arr, sel, ph) => `<option value="">${ph}</option>` + arr.map(x => `<option ${x===sel?"selected":""}>${esc(x)}</option>`).join("");
+function pProfile(){
+ const p = D.profile, h = D.hist, sch = p.kind==="school";
+ const nz = v => v ? esc(v) : `<span class="meta">Not added</span>`;
+ const chips = (arr, on, act, key) => arr.map(x => `<button class="btn sm ${on(x)?"":"ghost"}" data-a="${act}" data-${key}="${esc(x)}">${esc(x)}</button>`).join("");
+ const tile = (l, v, w) => `<div class="pf-tile${w?" w":""}"><small>${l}</small><div>${v}</div></div>`;
+ const tags = arr => arr.length ? `<div class="facts" style="margin:4px 0 0">${arr.map(g=>`<span class="bd">${esc(g)}</span>`).join("")}</div>` : nz("");
+ return `<div class="pf-hero"><div class="pf-av">${esc(p.name.trim().charAt(0).toUpperCase())}</div>
+ <div><h2>${esc(p.name)}</h2><div class="sub2">${p.email?esc(p.email):"Add your Gmail below"}</div><div class="pf-chips"><span>Student</span>${acad(p)?`<span>${esc(acad(p))}</span>`:""}</div></div>
+ <div class="pf-stats"><div><b>${h.length}</b><small>Tests taken</small></div><div><b>${(D.minutes/60).toFixed(1)}h</b><small>Study time</small></div></div></div>
+ <div class="grid g2e" style="align-items:start"><div class="card pf-card"><h2>Your details</h2><div class="pf-tiles">
+ ${tile("Mobile","+91 "+p.phone)}${tile("Gmail", nz(p.email))}${tile("Studying at", p.kind?(sch?"School":"College"):nz(""))}${tile(sch?"School name":"College name", nz(p.inst))}
+ ${p.kind==="college"?tile("Course", nz(p.course)):""}${hasStream(p)?tile(sch?"Stream":"Branch", nz(p.stream)):""}${tile(sch?"Class":"Year", nz(p.year))}${tile("Member since", new Date(p.joined).toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"}))}
+ ${tile("Goals", tags(p.goals), true)}${tile("Interests", tags(p.interests), true)}</div></div>
+ <div class="card pf-card alt"><h2>Edit details</h2>
+ <label class="f" for="pn">Full name</label><input id="pn" value="${esc(p.name)}">
+ <label class="f" for="pmail">Gmail</label><input id="pmail" type="email" inputmode="email" autocomplete="email" maxlength="80" value="${esc(p.email)}" placeholder="yourname@gmail.com">
+ <label class="f">Mobile number</label><input value="+91 ${p.phone}" disabled>
+ <label class="f">Studying at</label><div class="acts">${chips(["School","College"], x=>p.kind===x.toLowerCase(), "kind", "k")}</div>
+ ${p.kind?`<label class="f" for="pinst">${sch?"School":"College"} name</label><input id="pinst" maxlength="80" value="${esc(p.inst)}" placeholder="Enter ${sch?"school":"college"} name">`:`<p class="meta" style="margin-top:10px">Choose School or College to continue.</p>`}
+ ${p.kind==="college"?`<label class="f" for="pcourse">Course</label><select id="pcourse">${opts(Object.keys(COURSES), p.course, "Select course")}</select>`:""}
+ ${hasStream(p)?`<label class="f" for="pstream">${sch?"Stream":"Branch"}</label><select id="pstream">${opts(streamList(p), p.stream, sch?"Select stream":"Select branch")}</select>`:""}
+ ${p.kind?`<label class="f" for="pyear">${sch?"Class":"Year (semester)"}</label><select id="pyear">${opts(yearList(p.kind), p.year, sch?"Select class":"Select year")}</select>`:""}
+ <label class="f">Goals <span class="meta" style="font-weight:400">(select all that apply)</span></label><div class="acts">${chips(goalList(p.kind), x=>p.goals.includes(x), "goal", "g")}</div>
+ <label class="f">Interests</label><div class="acts">${Object.keys(interestMap(p.kind)).map(t=>`<button class="btn sm ${p.interests.includes(t)?"":"ghost"}" data-a="int" data-t="${esc(t)}">${t}</button>`).join("")}</div>
+ <div class="acts" style="margin-top:18px"><button class="btn" data-a="saveprof">Save profile</button><span class="meta" id="saved" role="status"></span></div></div></div>`;
+}
+const GMAIL = /^[a-z0-9][a-z0-9._%+-]{4,}@gmail\.com$/i;
+function captureText(){ const n = $("pn"), i = $("pinst"), e = $("pmail"); if (e && (!e.value.trim() || GMAIL.test(e.value.trim()))) D.profile.email = e.value.trim().toLowerCase(); if (n && n.value.trim().length>1) D.profile.name = n.value.trim(); if (i) D.profile.inst = i.value.trim(); }
+
+/* ---------- Events ---------- */
+document.addEventListener("click", async e => {
+ const b = e.target.closest("[data-a]"); if (!b) return;
+ const a = b.dataset.a;
+ if (b.closest("#aiPanel") && ["practice","supnav"].includes(a)) supToggle();
+ if (["kind","goal","int"].includes(a) && D) captureText();
+ if (a==="mode"){ authMode = b.dataset.m; authView(); }
+ else if (a==="login") doLogin();
+ else if (a==="sendotp") doSendOtp();
+ else if (a==="verify") doVerify();
+ else if (a==="resend"){ pending.otp = genOtp(); authView(); }
+ else if (a==="back"){ authMode = "reg"; authView(); }
+ else if (a==="trange"){ trendN = +b.dataset.n; render(); }
+ else if (a==="theme") toggleTheme();
+ else if (a==="logout") logout();
+ else if (a==="showpw"){ const i = $("pw"); i.type = i.type==="password" ? "text" : "password"; b.textContent = i.type==="password" ? "Show" : "Hide"; }
+ else if (a==="nav"){ RV = null; LES = null; CERT = null; page = b.dataset.p; render(); window.scrollTo(0,0); }
+ else if (a==="demo") seedDemo();
+ else if (a==="start") startCustom();
+ else if (a==="startai"){ const p = getAI(); begin(shuffle(p.qs), {scope:"All", label:"AI next test", mode:"ai", limit:p.qs.length*60}); }
+ else if (a==="review"){ page = "test"; T = null; RV = +b.dataset.i; rvf = "all"; render(); window.scrollTo(0,0); }
+ else if (a==="rvback"){ RV = null; render(); }
+ else if (a==="rtab"){ rtab = b.dataset.k; render(); }
+ else if (a==="ptab"){ ptab = b.dataset.k; render(); }
+ else if (a==="supToggle") supToggle();
+ else if (a==="supSend") supSend();
+ else if (a==="supChip") supSend(b.dataset.q);
+ else if (a==="supClear"){ D.sup = []; save(); supRender(); }
+ else if (a==="supnav"){ RV = null; LES = null; CERT = null; page = b.dataset.p; render(); window.scrollTo(0,0); }
+ else if (a==="gtab"){ gtab = b.dataset.k; render(); }
+ else if (a==="ptr"){ ptr = b.dataset.v; render(); }
+ else if (a==="calm"){ calM = Math.min(0, calM+ +b.dataset.d); render(); }
+ else if (a==="gadd"){ let v = Math.round(+$("gtarget").value); const ty = $("gtype").value; if (!(v>0)){ $("gtarget").focus(); return; } if (ty==="score") v = Math.min(100,v); (D.goals = D.goals||[]).push({id:Date.now(), type:ty, target:Math.min(v,1000), ts:Date.now()}); save(); render(); }
+ else if (a==="gdel"){ D.goals = (D.goals||[]).filter(g => g.id!==+b.dataset.id); save(); render(); }
+ else if (a==="report") downloadReport();
+ else if (a==="psub"){ psub = b.dataset.s; ptopic = null; render(); }
+ else if (a==="ptopic"){ ptopic = ptopic===b.dataset.t ? null : b.dataset.t; render(); }
+ else if (a==="open"){ const c = content.find(x => x.id===+b.dataset.id); if (c.difficulty>unlockedMax(c.topic)) pmsg = "Finish the previous level to unlock this lesson."; else { LES = c.id; D.last = c.id; save(); } page = "path"; render(); window.scrollTo(0,0); }
+ else if (a==="lclose"){ LES = null; render(); }
+ else if (a==="lbm"){ const id = +b.dataset.id, i = D.bm.indexOf(id); i<0 ? D.bm.push(id) : D.bm.splice(i,1); save(); render(); }
+ else if (a==="ldone"){ const c = content.find(x => x.id===+b.dataset.id), before = lvDone(c.topic,c.difficulty); doneLesson(c.id); if (!before && lvDone(c.topic,c.difficulty)){ pmsg = `Level ${c.difficulty} of ${c.topic} complete.${c.difficulty<3?" Level "+(c.difficulty+1)+" is now unlocked.":""} Your project for this level is ready.`; if (courseStat(c.subject).pct===100) pmsg += ` You finished the ${c.subject} course. Get your certificate under Progress.`; } render(); window.scrollTo(0,0); }
+ else if (a==="pprac"){ const c = content.find(x => x.id===+b.dataset.id); practice(c.topic, c.difficulty, c.id); }
+ else if (a==="pjdone"){ const inp = b.closest(".pj").querySelector(".pjn"); if (inp.value.trim().length<5){ inp.focus(); inp.placeholder = "Write a few words about what you built"; return; } D.proj[b.dataset.k] = {ts:Date.now(), note:inp.value.trim()}; D.log.push({ts:Date.now(), txt:"Finished project: "+b.dataset.k.replace("|"," level ")}); save(); render(); }
+ else if (a==="cert"){ CERT = b.dataset.s; render(); window.scrollTo(0,0); }
+ else if (a==="certclose"){ CERT = null; render(); }
+ else if (a==="print") window.print();
+ else if (a==="practice") practice(b.dataset.t);
+ else if (a==="ask") sendChat($("chatq").value.trim());
+ else if (a==="askchip") sendChat(b.dataset.q);
+ else if (a==="rvf"){ rvf = b.dataset.f; render(); }
+ else if (a==="pick"){ T.ans[T.i] = +b.dataset.i; render(); }
+ else if (a==="go"){ T.i = +b.dataset.i; render(); }
+ else if (a==="prev"){ T.i--; render(); }
+ else if (a==="next"){ T.i++; render(); }
+ else if (a==="submit") submitTest();
+ else if (a==="retake"){ T = null; render(); }
+ else if (a==="done"){ const id = +b.dataset.id; if (!D.done.includes(id)){ const c = content.find(x=>x.id===id); D.done.push(id); D.minutes += c.duration; D.log.push({ts:Date.now(),txt:`Completed: ${c.title}`}); save(); } render(); }
+ else if (a==="int"){ const t = b.dataset.t, i = D.profile.interests.indexOf(t); i<0 ? D.profile.interests.push(t) : D.profile.interests.splice(i,1); save(); render(); }
+ else if (a==="kind"){ D.profile.kind = b.dataset.k.toLowerCase(); fixProfile(D.profile); save(); render(); }
+ else if (a==="goal"){ const g = b.dataset.g, i = D.profile.goals.indexOf(g); i<0 ? D.profile.goals.push(g) : D.profile.goals.splice(i,1); save(); render(); }
+ else if (a==="saveprof"){ const e = $("pmail"); if (e && e.value.trim() && !GMAIL.test(e.value.trim())){ const m = $("saved"); m.textContent = "Enter a valid Gmail address, like yourname@gmail.com."; m.style.color = "var(--weak)"; e.focus(); return; } captureText(); save(); render(); $("saved").textContent = "Profile saved."; }
+});
+document.addEventListener("change", e => { const id = e.target.id; if (D && ["pmins","pstart"].includes(id)) return prefChange(id); if (D && ["scope","topic","diff","tmode","nq"].includes(id)) return testForm(id); if (!D || !["pcourse","pyear","pstream"].includes(id)) return; captureText(); const p = D.profile; if (id==="pcourse"){ p.course = e.target.value; p.stream = ""; } else if (id==="pyear") p.year = e.target.value; else p.stream = e.target.value; fixProfile(p); save(); render(); });
+document.addEventListener("keydown", e => { if (e.key==="Enter" && !$("login").hidden && e.target.tagName==="INPUT") { const btn = $("authBox").querySelector(".btn[data-a]:not(.ghost)"); if (btn && !btn.closest(".seg")) btn.click(); } });
+
+function applyAccent(){ const st = document.documentElement.style; ["--b1","--b2","--b3","--pri","--pri2"].forEach(v => st.removeProperty(v)); try{ localStorage.removeItem("lp_accent"); }catch(e){} }
+/* ---------- AI chat support (rule-based, runs inside the app) ---------- */
+const FAQ = [
+ [/review|explanation|previous test|mistake/,"After every test you get an answer review with the correct answer and an explanation. Older tests have a Review button under Previous tests.","test","Mock Tests"],
+ [/mock|test|timer|custom|difficulty/,"On <b>Mock Tests</b> choose subject, topic, difficulty, number of questions and a timer, then press Start test. The AI suggested next test is at the top of that page.","test","Mock Tests"],
+ [/goal|target/,"Set goals like “Complete 30 lessons” or “Achieve 80% in a mock test” in <b>Progress Tracker → Goals & badges</b>.","progress","Progress Tracker"],
+ [/certificate/,"Finish every lesson of a course in <b>Learning Path</b>, open the Progress & milestones tab and press Get certificate. You can print it or save it as PDF.","path","Learning Path"],
+ [/pdf|report|download/,"Press <b>Download PDF report</b> at the top of the Progress Tracker.","progress","Progress Tracker"],
+ [/bookmark|save|resume|continue/,"In <b>Learning Path</b> press Save on any lesson. The Saved tab lists them, and the Resume card on the Roadmap opens your last lesson.","path","Learning Path"],
+ [/project/,"Each level in <b>Learning Path</b> ends with a small project. It opens after you finish the 3 lessons of that level.","path","Learning Path"],
+ [/unlock|locked|level/,"A level unlocks when you finish all 3 lessons of the level before it. A high test score can unlock Intermediate (65%+) or Advanced (85%+) early.","path","Learning Path"],
+ [/calendar|streak|consisten/,"The study calendar and time chart are in <b>Progress Tracker → Study habits</b>.","progress","Progress Tracker"],
+ [/plan|timetable|schedule/,"<b>AI Recommendations → Study plan</b> builds a timetable from the time you have each day.","recs","AI Recommendations"],
+ [/course|recommend|practice/,"<b>AI Recommendations</b> has lessons, practice quizzes, improvement tips, courses and a study assistant.","recs","AI Recommendations"],
+ [/profile|gmail|email|college|school|interest/,"Edit your details, goals and interests in <b>My Profile</b>.","profile","My Profile"],
+ [/dark|theme|colou?r|accent|mode/,"Use the Light / Dark mode button in the top bar to switch the look.",null],
+ [/password|login|otp|account|data/,"This demo build keeps your account and progress in this browser only. Clearing browser data removes them.",null],
+ [/dashboard|home/,"The <b>Dashboard</b> shows your readiness score, weekly goal, study plan and recent activity.","dashboard","Dashboard"]];
+const SUPPG = {profile:"My Profile", dashboard:"Dashboard", test:"Mock Tests", recs:"AI Recommendations", path:"Learning Path", progress:"Progress Tracker"};
+function supAnswer(q){
+ const L = q.toLowerCase(), nav = p => `<br><button class="btn sm" style="margin-top:8px" data-a="supnav" data-p="${p}">Open ${SUPPG[p]}</button>`;
+ if (/^(hi|hello|hey|namaste|hii)\b/.test(L)) return `Hi ${esc(D.profile.name.split(" ")[0])}! Ask me to explain a topic, check your weak topics, or show you how to use LearnPath.`;
+ if (L.length<30 && /help|what can you do|kya kar/.test(L)) return "I can:<br>• explain any of the 19 topics in simple words (try “Explain probability”)<br>• tell you your weak topics and today’s study plan<br>• answer how-to questions about LearnPath<br>• open any page for you (say “open progress”)";
+ const go = /\b(open|go to|show me|take me|kholo|jao)\b/.test(L) ? [["profile",/profile/],["dashboard",/dashboard|home/],["test",/mock|test/],["recs",/recommend/],["path",/learning path|roadmap|path/],["progress",/progress|tracker/]].find(([,r]) => r.test(L)) : null;
+ if (go) return "Sure." + nav(go[0]);
+ const f = FAQ.find(x => x[0].test(L)), fa = () => f[1] + (f[2] ? nav(f[2]) : "");
+ if (f && /\b(how|where|kaise|kahan|kya)\b/.test(L)) return fa();
+ const a = answer(q);
+ if (!a.startsWith("I can explain these topics")) return a;
+ return f ? fa() : "I am not sure about that yet. I can explain any LearnPath topic, check your weak topics or study plan, and help you use the app. Try “Explain probability” or “How do I set a goal?”.";
+}
+const supTime = t => t ? new Date(t).toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit"}) : "";
+const SPARK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3z"/></svg>';
+const SUPCARDS = [["Explain a topic","Explain probability"],["Check weak topics","My weak topics"],["Today’s study plan","Make my study plan"],["Use the app","How do I set a goal?"]];
+function supRender(typing){
+ const bx = $("supMsgs"); if (!bx || !D) return;
+ const m = D.sup || [], fresh = !m.length;
+ const msg = x => `<div class="mrow ${x.r}">${x.r==="a"?`<div class="mav">${SPARK}</div>`:""}<div class="mcol"><div class="bub ${x.r}">${x.h}</div>${x.t?`<span class="mt">${supTime(x.t)}</span>`:""}</div></div>`;
+ bx.innerHTML = (fresh ? `<div class="welcome"><div class="aiav lg">${SPARK}</div><h3>Hi ${esc(D.profile.name.split(" ")[0])}, how can I help?</h3><p>Ask a study question or get help using LearnPath.</p><div class="wgrid">${SUPCARDS.map(c=>`<button data-a="supChip" data-q="${esc(c[1])}"><b>${c[0]}</b><span>${esc(c[1])}</span></button>`).join("")}</div></div>` : `<div class="dsep"><span>Today</span></div>` + m.map(msg).join(""))
+  + (typing ? `<div class="mrow a"><div class="mav">${SPARK}</div><div class="bub a typing"><i></i><i></i><i></i></div></div>` : "");
+ bx.scrollTop = bx.scrollHeight;
+ $("supChips").innerHTML = fresh ? "" : ["Explain probability","My weak topics","Make my study plan","Open Mock Tests"].map(c => `<button data-a="supChip" data-q="${c}">${c}</button>`).join("");
+ supBtn();
+}
+function supBtn(){ const i = $("supq"), b = $("supSendBtn"); if (i && b) b.disabled = !i.value.trim(); }
+function supSend(q){
+ q = (q===undefined ? $("supq").value : q).trim(); if (!q || !D) return;
+ D.sup = D.sup||[]; D.sup.push({r:"u", h:esc(q), t:Date.now()}); $("supq").value = ""; supRender(true);
+ setTimeout(() => { if (!D) return; D.sup.push({r:"a", h:supAnswer(q), t:Date.now()}); D.sup = D.sup.slice(-40); save(); supRender(); }, 650);
+}
+function supToggle(){ const p = $("aiPanel"), open = p.hidden; p.hidden = !open; $("aiFab").setAttribute("aria-expanded", String(open)); if (open){ supRender(); $("supq").focus(); } }
+document.addEventListener("input", e => { if (e.target.id==="supq") supBtn(); });
+document.addEventListener("keydown", e => { if (e.target.id==="supq" && e.key==="Enter"){ e.preventDefault(); supSend(); } if (e.key==="Escape" && $("aiPanel") && !$("aiPanel").hidden) supToggle(); });
+const isDark = () => { const t = document.documentElement.dataset.theme; return t ? t==="dark" : !!(window.matchMedia && matchMedia("(prefers-color-scheme:dark)").matches); };
+function syncTheme(){ const b = $("themeBtn"); if (b) b.textContent = isDark() ? "Light mode" : "Dark mode"; applyAccent(); }
+function toggleTheme(){ const t = isDark() ? "light" : "dark"; document.documentElement.dataset.theme = t; try{ localStorage.setItem("lp_theme", t); }catch(e){} syncTheme(); }
+try{ const t = localStorage.getItem("lp_theme"); if (t==="dark"||t==="light") document.documentElement.dataset.theme = t; }catch(e){}
+
+applyAccent();
+/* ---------- Boot ---------- */
+authView();
+const sess = store.get("lp2_session", true); if (sess) enter(sess);
+</script>
+</body>
+</html>
